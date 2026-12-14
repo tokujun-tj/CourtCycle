@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleの練習メニュー。技術力分析の課題に合わせて、効率的な練習方法を探せます。">
+  <title>練習メニュー | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/practice-menus.css">
+  <script src="assets/js/practice-menus.js" defer></script>
+</head>
+<body class="dashboard-page practice-page">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="dashboard-header">
+    <div class="dashboard-header__inner">
+      <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+      <div class="user-menu"><span class="user-name">佐藤 健太</span><button class="profile-button" type="button" aria-label="プロフィールメニューを開く">佐</button></div>
+      <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar" aria-label="サイドメニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="メインメニュー">
+      <div class="sidebar-heading"><span>MENU</span><button type="button" class="sidebar-close" data-sidebar-close aria-label="サイドメニューを閉じる">×</button></div>
+      <nav>
+        <a class="sidebar-link" href="dashboard.html"><span aria-hidden="true">▦</span>ダッシュボード</a>
+        <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◉</span>技術力分析</a>
+        <a class="sidebar-link is-active" href="practice-menus.html" aria-current="page"><span aria-hidden="true">▣</span>練習メニュー</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◎</span>試合記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◒</span>成長記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◌</span>AI相談サポート</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">⚙</span>アカウント設定</a>
+      </nav>
+      <a class="sidebar-link sidebar-link--logout" href="index.html"><span aria-hidden="true">↪</span>ログアウト</a>
+      <p class="sidebar-note">一球ずつ、昨日の自分を超えていく。</p>
+    </aside>
+
+    <main id="main-content" class="dashboard-main">
+      <div class="dashboard-container practice-container">
+        <section class="page-intro" aria-labelledby="page-title">
+          <div><p class="eyebrow">COURTCYCLE / PRACTICE MENU</p><h1 id="page-title">練習メニュー</h1><p>自分の課題に合った練習方法を見つけて、効率よく上達につなげましょう。</p></div>
+          <div class="intro-date"><span aria-hidden="true">●</span> 今日の練習を見つける</div>
+        </section>
+
+        <section class="recommendation-section" aria-labelledby="recommendation-title">
+          <div class="section-heading-row"><div><p class="section-kicker">FOR YOUR IMPROVEMENT</p><h2 id="recommendation-title">あなたへのおすすめ</h2></div><span class="recommendation-badge">技術力分析と連携</span></div>
+          <div id="recommendation-content" class="recommendation-content"></div>
+        </section>
+
+        <section class="search-section card" aria-labelledby="search-title">
+          <div class="section-heading-row"><div><p class="section-kicker">SEARCH & FILTER</p><h2 id="search-title">練習メニューを探す</h2></div><button class="btn btn-secondary btn-small" id="clear-filters" type="button">条件をクリア</button></div>
+          <form id="filter-form" class="filter-form" role="search">
+            <div class="form-field form-field--keyword"><label for="keyword">キーワード検索</label><input id="keyword" type="search" maxlength="100" placeholder="メニュー名や目的から検索" autocomplete="off"></div>
+            <div class="form-field"><label for="skill-filter">技術項目</label><select id="skill-filter"><option value="ALL">すべて</option><option value="FOREHAND">フォアハンド</option><option value="BACKHAND">バックハンド</option><option value="FIRST_SERVE">ファーストサーブ</option><option value="SECOND_SERVE">セカンドサーブ</option><option value="RETURN">リターン</option><option value="VOLLEY">ボレー</option><option value="SMASH">スマッシュ</option><option value="MENTAL">メンタル</option><option value="GENERAL">総合練習</option></select></div>
+            <div class="form-field"><label for="level-filter">対象レベル</label><select id="level-filter"><option value="ALL">すべて</option><option value="BEGINNER">初級</option><option value="INTERMEDIATE">中級</option><option value="UPPER_INTERMEDIATE">中上級</option><option value="ADVANCED">上級</option></select></div>
+            <div class="form-field"><label for="sort-filter">並べ替え</label><select id="sort-filter"><option value="recommended">おすすめ順</option><option value="duration-asc">所要時間が短い順</option><option value="duration-desc">所要時間が長い順</option></select></div>
+          </form>
+        </section>
+
+        <section class="menu-list-section" aria-labelledby="list-title">
+          <div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">MENU LIST</p><h2 id="list-title">練習メニュー一覧</h2></div><p class="result-count" id="result-count" aria-live="polite"></p></div>
+          <div id="menu-list" class="menu-grid"></div>
+          <div id="empty-state" class="empty-state card" hidden><span class="empty-state__icon" aria-hidden="true">⌕</span><h3>該当する練習メニューがありません</h3><p>検索キーワードや絞り込み条件を変えて、もう一度お試しください。</p><button class="btn btn-secondary" id="empty-clear" type="button">条件をクリア</button></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner"><div class="dialog-header"><div><p class="section-kicker">PRACTICE MENU DETAIL</p><h2 id="dialog-title"></h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="詳細を閉じる">×</button></div><div id="dialog-content"></div><div class="dialog-actions"><button class="btn btn-secondary" type="button" data-dialog-close>一覧に戻る</button><button class="btn btn-primary" type="button" id="record-button">練習記録へ</button></div></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
