@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="登録済みのテニス記録を活用して、外部生成AIに相談するためのプロンプトを作成します。">
+  <title>AI相談サポート | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/ai-support.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/ai-support.js" defer></script>
+</head>
+<body class="dashboard-page ai-support-page">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="dashboard-header"><div class="dashboard-header__inner">
+    <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+    <div class="user-menu"><span class="user-name">利用者</span><button class="profile-button" type="button" aria-label="プロフィールメニュー">人</button></div>
+    <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar" aria-label="サイドメニューを開く"><span></span><span></span><span></span></button>
+  </div></header>
+  <div class="dashboard-layout">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="メインメニュー">
+      <div class="sidebar-heading"><span>MENU</span><button type="button" class="sidebar-close" data-sidebar-close aria-label="サイドメニューを閉じる">×</button></div>
+      <nav>
+        <a class="sidebar-link" href="dashboard.html"><span aria-hidden="true">▦</span>ダッシュボード</a>
+        <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
+        <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
+        <a class="sidebar-link" href="practice-records.html"><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link" href="match-records.html"><span aria-hidden="true">◎</span>試合記録</a>
+        <a class="sidebar-link" href="growth-records.html"><span aria-hidden="true">◔</span>成長記録</a>
+        <a class="sidebar-link is-active" href="ai-support.html" aria-current="page"><span aria-hidden="true">◌</span>AI相談サポート</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">⚙</span>アカウント設定</a>
+      </nav>
+      <a class="sidebar-link sidebar-link--logout" href="index.html"><span aria-hidden="true">↪</span>ログアウト</a>
+      <p class="sidebar-note">一歩ずつ、昨日の自分を超えていく。</p>
+    </aside>
+    <main id="main-content" class="dashboard-main"><div class="dashboard-container ai-container">
+      <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">COURTCYCLE / AI SUPPORT</p><h1 id="page-title">AI相談サポート</h1><p>テニスの悩みと記録を整理して、外部の生成AIに相談するためのプロンプトを作成します。</p></div></section>
+
+      <section class="card usage-card" aria-labelledby="usage-title"><div class="section-heading-row"><div><p class="section-kicker">HOW TO USE</p><h2 id="usage-title">AI相談サポートの利用方法</h2></div><span class="notice-badge">外部AIを利用</span></div><ol class="steps"><li><strong>STEP1</strong><span>相談カテゴリを選択する</span></li><li><strong>STEP2</strong><span>相談内容を入力する</span></li><li><strong>STEP3</strong><span>相談に使用する記録を選択する</span></li><li><strong>STEP4</strong><span>相談用プロンプトを生成する</span></li><li><strong>STEP5</strong><span>プロンプトをコピーして生成AIに相談する</span></li></ol><p class="info-callout"><strong>ご注意：</strong> CourtCycle内でAIが直接回答する機能ではありません。生成したプロンプトをコピーし、利用者自身で外部AIサービスに貼り付けてください。</p></section>
+
+      <div class="ai-workspace">
+        <section class="card form-card" aria-labelledby="input-title"><div class="section-heading-row"><div><p class="section-kicker">CONSULTATION</p><h2 id="input-title">相談内容を入力</h2></div><span class="required-note">* 必須</span></div>
+          <form id="consultation-form" novalidate>
+            <div class="form-field"><label for="category">相談カテゴリ <span>*</span></label><select id="category" required><option value="">選択してください</option><option value="技術改善">技術改善</option><option value="練習メニュー">練習メニュー</option><option value="試合戦略">試合戦略</option><option value="メンタル対策">メンタル対策</option><option value="成長の振り返り">成長の振り返り</option><option value="目標設定">目標設定</option><option value="その他">その他</option></select><p class="field-error" id="category-error" role="alert"></p></div>
+            <div class="template-box"><div class="template-heading"><span>相談テンプレート</span><small>選択すると入力欄に反映されます</small></div><div id="template-list" class="template-list"></div><p class="field-error" id="template-error" role="alert"></p></div>
+            <div class="form-field"><label for="level">テニスレベル <small>任意</small></label><select id="level"><option value="">選択してください</option><option>初級</option><option>中級</option><option>中上級</option><option>上級</option></select></div>
+            <div class="form-field"><label for="skill">対象となる技術項目 <small>任意</small></label><select id="skill"><option value="">選択してください</option><option>フォアハンド</option><option>バックハンド</option><option>ファーストサーブ</option><option>セカンドサーブ</option><option>リターン</option><option>ボレー</option><option>スマッシュ</option><option>メンタル</option><option>総合</option></select></div>
+            <div class="form-field"><label for="challenge">現在の課題、悩み <span>*</span><span class="counter"><span id="challenge-count">0</span> / 1,000文字</span></label><textarea id="challenge" rows="5" maxlength="1000" required placeholder="例：フォアハンドで打点が遅れることが多く、ラリー中にネットミスが増えています。"></textarea><p class="field-error" id="challenge-error" role="alert"></p></div>
+            <div class="form-field"><label for="goal">達成したい目標 <small>任意</small><span class="counter"><span id="goal-count">0</span> / 500文字</span></label><textarea id="goal" rows="3" maxlength="500" placeholder="例：3か月以内にラリーを10球以上安定して続けたい。"></textarea><p class="field-error" id="goal-error" role="alert"></p></div>
+            <div class="form-field"><label for="answer">希望する回答内容 <small>任意</small><span class="counter"><span id="answer-count">0</span> / 500文字</span></label><textarea id="answer" rows="3" maxlength="500" placeholder="例：優先順位をつけた練習方法と、確認するポイントを知りたい。"></textarea><p class="field-error" id="answer-error" role="alert"></p></div>
+            <div class="form-actions"><button class="btn btn-secondary" id="clear-button" type="button">入力内容をクリア</button><button class="btn btn-primary" type="submit">プロンプトを生成</button></div>
+          </form>
+        </section>
+
+        <section class="card data-card" aria-labelledby="data-title"><div class="section-heading-row"><div><p class="section-kicker">REFERENCE DATA</p><h2 id="data-title">使用する登録済みデータ</h2></div><span class="required-note">任意</span></div><p class="card-description">プロンプトに含める記録を選択してください。個人を特定できる情報は取得・出力しません。</p><div id="data-options" class="data-options"></div><div class="data-preview"><h3>選択データの概要</h3><div id="data-summary" aria-live="polite"></div></div></section>
+
+        <section class="card output-card" aria-labelledby="output-title"><div class="section-heading-row"><div><p class="section-kicker">GENERATED PROMPT</p><h2 id="output-title">相談用プロンプト</h2></div><span id="generation-status" class="status-text">未生成</span></div><p id="dirty-message" class="dirty-message" hidden>入力内容または参照データが変更されています。再生成してください。</p><textarea id="prompt-output" rows="18" aria-label="生成された相談用プロンプト" placeholder="入力内容と参照データを指定して「プロンプトを生成」を押してください。"></textarea><div class="output-actions"><button class="btn btn-primary" id="copy-button" type="button" disabled>プロンプトをコピー</button><span id="copy-status" class="copy-status" role="status" aria-live="polite"></span></div><div class="external-links"><span>コピーしたプロンプトを相談：</span><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a></div></section>
+      </div>
+
+      <section class="card caution-card" aria-labelledby="caution-title"><h2 id="caution-title">利用上の注意事項</h2><ul><li>AIによる回答は必ずしも正確とは限りません。</li><li>アドバイスは参考情報として利用してください。</li><li>個人情報や他人の個人情報を入力しないでください。</li><li>外部AIサービスの利用条件に従ってください。</li><li>送信前に生成したプロンプトの内容を確認してください。</li></ul></section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div></main>
+  </div>
+</body>
+</html>
