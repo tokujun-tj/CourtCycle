@@ -2,7 +2,7 @@
   'use strict';
   const STORAGE_KEY = 'courcycle.dashboard.goal.v1';
   const sampleGoal = { name: '市民大会ベスト8進出', focus: 'セカンドサーブの安定性向上', rate: 60 };
-  const growthData = [60, 65, 63, 72, 75, 80];
+  let growthData = [60, 65, 63, 72, 75, 80];
   const samplePracticeData = [
     { date: '12/08', title: 'セカンドサーブ練習', detail: '120分 / サーブ', badge: '課題練習', minutes: 120 },
     { date: '12/05', title: 'ストローク基礎', detail: '90分 / ラリー', badge: '基礎練習', minutes: 90 },
@@ -55,6 +55,19 @@
     $('#practice-count').textContent = `${samplePracticeData.length}回`;
     $('#practice-hours').textContent = `${Math.round(minutes / 60)}時間`;
   }
+  function syncSkillMeasurement() {
+    try {
+      const records = JSON.parse(localStorage.getItem('courcycle.skillMeasurements.v1') || '[]');
+      const serves = records.filter((item) => item.skillType === 'FIRST_SERVE' || item.skillType === 'SECOND_SERVE')
+        .sort((a, b) => String(b.measurementDate).localeCompare(String(a.measurementDate)));
+      if (!serves.length) return;
+      const latest = serves[0];
+      const rate = Number((latest.successCount / latest.attemptCount * 100).toFixed(1));
+      const metric = $('#dashboard-serve-rate');
+      if (metric) metric.textContent = `${rate}%`;
+      growthData = [...growthData.slice(0, -1), rate];
+    } catch { /* 技術測定が未登録の場合はサンプル表示を維持 */ }
+  }
   function renderChart() {
     const svg = $('#growth-chart'); const width = 720; const height = 260; const plot = { left: 42, right: 18, top: 20, bottom: 44 }; const innerW = width - plot.left - plot.right; const innerH = height - plot.top - plot.bottom;
     const x = (i) => plot.left + (innerW * i / (growthData.length - 1)); const y = (v) => plot.top + innerH * (1 - v / 100);
@@ -67,5 +80,5 @@
   function setupSidebar() { const toggle = $('.dashboard-menu-toggle'); const sidebar = $('#dashboard-sidebar'); const overlay = $('[data-sidebar-overlay]'); const close = () => { sidebar.classList.remove('is-open'); overlay.hidden = true; toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'サイドメニューを開く'); }; toggle.addEventListener('click', () => { const open = !sidebar.classList.contains('is-open'); sidebar.classList.toggle('is-open', open); overlay.hidden = !open; toggle.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'サイドメニューを閉じる' : 'サイドメニューを開く'); }); $('[data-sidebar-close]').addEventListener('click', close); overlay.addEventListener('click', close); document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); }); window.matchMedia('(min-width: 768px)').addEventListener('change', close); }
   function setupGoal() { document.querySelectorAll('[data-goal-edit]').forEach((button) => button.addEventListener('click', openGoalDialog)); document.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', closeGoalDialog)); $('#goal-form').addEventListener('submit', (event) => { event.preventDefault(); const name = $('#goal-input').value.trim(); const focus = $('#focus-input').value.trim(); const rate = Number($('#rate-input').value); const error = $('#form-error'); if (!name || !focus || !Number.isInteger(rate) || rate < 0 || rate > 100) { error.textContent = '目標と重点課題を入力し、達成率は0〜100の整数で入力してください。'; error.hidden = false; return; } const goal = { name, focus, rate }; localStorage.setItem(STORAGE_KEY, JSON.stringify(goal)); renderGoal(goal); closeGoalDialog(); showToast('目標を保存しました。'); }); $('[data-goal-delete]').addEventListener('click', () => { if (!confirm('登録した目標を削除しますか？')) return; localStorage.removeItem(STORAGE_KEY); renderGoal(sampleGoal); showToast('目標を削除しました。サンプルデータに戻しました。'); }); }
   function setupPlannedLinks() { document.querySelectorAll('[data-planned]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); showToast('この画面は実装予定です。'); })); }
-  document.addEventListener('DOMContentLoaded', () => { renderGoal(getGoal()); renderRecords(); renderActivityMetrics(); renderChart(); setupSidebar(); setupGoal(); setupPlannedLinks(); });
+  document.addEventListener('DOMContentLoaded', () => { renderGoal(getGoal()); renderRecords(); syncSkillMeasurement(); renderActivityMetrics(); renderChart(); setupSidebar(); setupGoal(); setupPlannedLinks(); });
 })();
