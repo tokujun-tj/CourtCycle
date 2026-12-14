@@ -36,7 +36,7 @@
         <a class="sidebar-link is-active" href="dashboard.html" aria-current="page"><span aria-hidden="true">▦</span>ダッシュボード</a>
         <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
         <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
-        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link" href="practice-records.html"><span aria-hidden="true">▤</span>練習記録</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◎</span>試合記録</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◔</span>成長記録</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◯</span>AI相談サポート</a>
@@ -73,7 +73,7 @@
         <section class="card growth-card" aria-labelledby="growth-title"><div class="section-heading-row"><div><p class="section-kicker">YOUR GROWTH</p><h2 id="growth-title">成長の推移</h2></div><span class="chart-caption">サーブ成功率</span></div><div class="chart-layout"><div class="chart-wrap"><svg id="growth-chart" viewBox="0 0 720 260" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">サーブ成功率の推移</title><desc id="chart-description">1か月目から6か月目まで、60%、65%、63%、72%、75%、80%で推移しています。</desc></svg></div><div class="chart-table-wrap"><table class="growth-table"><caption>サーブ成功率（月別）</caption><thead><tr><th scope="col">期間</th><th scope="col">成功率</th></tr></thead><tbody id="growth-table-body"></tbody></table></div></div><p class="sample-note">※表示している成長データはサンプルです。</p></section>
 
         <div class="records-grid">
-          <section class="card record-card" aria-labelledby="practice-title"><div class="section-heading-row"><div><p class="section-kicker">PRACTICE</p><h2 id="practice-title">直近の練習記録</h2></div><span class="record-count">8件</span></div><div class="record-list" id="practice-list"></div><div class="record-footer"><a class="inline-link" href="#planned" data-planned>練習記録一覧を見る →</a><button class="btn btn-primary btn-small" type="button" data-planned>練習を記録する</button></div></section>
+          <section class="card record-card" aria-labelledby="practice-title"><div class="section-heading-row"><div><p class="section-kicker">PRACTICE</p><h2 id="practice-title">直近の練習記録</h2></div><span class="record-count" id="practice-record-count">0件</span></div><div class="record-list" id="practice-list"></div><div class="record-footer"><a class="inline-link" href="practice-records.html">練習記録一覧を見る →</a><a class="btn btn-primary btn-small" href="practice-records.html">練習を記録する</a></div></section>
           <section class="card record-card" aria-labelledby="match-title"><div class="section-heading-row"><div><p class="section-kicker">MATCH</p><h2 id="match-title">直近の試合記録</h2></div><span class="record-count">10件</span></div><div class="record-list" id="match-list"></div><div class="record-footer"><a class="inline-link" href="#planned" data-planned>試合記録一覧を見る →</a><button class="btn btn-primary btn-small" type="button" data-planned>試合を記録する</button></div></section>
         </div>
         <p class="data-note"><span aria-hidden="true">ⓘ</span> 現在表示されている記録はサンプルデータです。将来的に練習記録・試合記録・技術力分析のデータと連携します。</p>

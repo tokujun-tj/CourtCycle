@@ -28,7 +28,9 @@
     { date: '11/16', title: '練習試合', detail: '試合終了 / 6-2, 6-3', result: '勝利', className: 'win' }
   ];
   const $ = (selector) => document.querySelector(selector);
+  const PRACTICE_STORAGE_KEY = 'courcycle.practiceRecords.v1';
   const showToast = (message) => { const toast = $('#toast'); toast.textContent = message; toast.classList.add('is-visible'); window.setTimeout(() => toast.classList.remove('is-visible'), 2600); };
+  function readPracticeRecords() { try { const records = JSON.parse(localStorage.getItem(PRACTICE_STORAGE_KEY) || '[]'); return Array.isArray(records) ? records : []; } catch { return []; } }
 
   function getGoal() { try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? { ...sampleGoal, ...JSON.parse(saved) } : sampleGoal; } catch { return sampleGoal; } }
   function renderGoal(goal) {
@@ -43,7 +45,11 @@
   function openGoalDialog() { const goal = getGoal(); $('#goal-input').value = goal.name; $('#focus-input').value = goal.focus; $('#rate-input').value = goal.rate; $('#form-error').hidden = true; $('#goal-dialog').showModal(); $('#goal-input').focus(); }
   function closeGoalDialog() { $('#goal-dialog').close(); }
   function renderRecords() {
-    $('#practice-list').innerHTML = practiceRecords.map((record) => `<div class="record-item"><span class="record-date">2026/${record.date}</span><div><strong>${record.title}</strong><small>${record.detail}</small></div><span class="record-count">${record.badge}</span></div>`).join('');
+    const stored = readPracticeRecords().sort((a,b) => b.practiceDate.localeCompare(a.practiceDate));
+    const records = stored.length ? stored.slice(0,3).map((record) => ({ date: record.practiceDate.slice(5).replace('-', '/'), title: record.title, detail: `${record.durationMinutes}分 / ${record.skillType}`, badge: record.achievementLevel ? `達成度 ${record.achievementLevel}/5` : '未評価' })) : practiceRecords;
+    $('#practice-list').innerHTML = records.length ? records.map((record) => `<div class="record-item"><span class="record-date">2026/${record.date}</span><div><strong>${record.title}</strong><small>${record.detail}</small></div><span class="record-count">${record.badge}</span></div>`).join('') : '<p class="empty-state">未登録</p>';
+    const count = $('#practice-record-count'); if (count) count.textContent = `${stored.length || practiceRecords.length}件`;
+    const note = $('.data-note'); if (note && stored.length) note.textContent = '練習記録画面で登録したデータを表示しています。';
     $('#match-list').innerHTML = matchRecords.map((record) => `<div class="record-item"><span class="record-date">2026/${record.date}</span><div><strong>${record.title}</strong><small>${record.detail}</small></div><span class="result ${record.className}">${record.result}</span></div>`).join('');
   }
   function renderActivityMetrics() {
@@ -52,8 +58,9 @@
     const minutes = samplePracticeData.reduce((total, record) => total + record.minutes, 0);
     $('#match-win-rate').textContent = `${Math.round((wins / sampleMatchData.length) * 100)}%`;
     $('#match-record').textContent = `${wins}勝${losses}敗`;
-    $('#practice-count').textContent = `${samplePracticeData.length}回`;
-    $('#practice-hours').textContent = `${Math.round(minutes / 60)}時間`;
+    const stored = readPracticeRecords(); const month = new Date().toISOString().slice(0,7); const current = stored.filter((record) => record.practiceDate.startsWith(month)); const storedMinutes = current.reduce((sum, record) => sum + Number(record.durationMinutes || 0), 0);
+    $('#practice-count').textContent = `${stored.length ? current.length : samplePracticeData.length}回`;
+    $('#practice-hours').textContent = `${Math.round((stored.length ? storedMinutes : minutes) / 60)}時間`;
   }
   function syncSkillMeasurement() {
     try {

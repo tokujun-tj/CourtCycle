@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleの練習記録。練習内容・達成度・改善点を記録し、次回の練習につなげます。">
+  <title>練習記録 | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/practice-records.css">
+  <script src="assets/js/practice-records.js" defer></script>
+</head>
+<body class="dashboard-page records-page">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="dashboard-header"><div class="dashboard-header__inner">
+    <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+    <div class="user-menu"><span class="user-name">佐藤 健太</span><button class="profile-button" type="button" aria-label="プロフィールメニューを開く">佐</button></div>
+    <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar" aria-label="サイドメニューを開く"><span></span><span></span><span></span></button>
+  </div></header>
+  <div class="dashboard-layout">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="メインメニュー">
+      <div class="sidebar-heading"><span>MENU</span><button type="button" class="sidebar-close" data-sidebar-close aria-label="サイドメニューを閉じる">×</button></div>
+      <nav>
+        <a class="sidebar-link" href="dashboard.html"><span aria-hidden="true">▦</span>ダッシュボード</a>
+        <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
+        <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
+        <a class="sidebar-link is-active" href="practice-records.html" aria-current="page"><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◎</span>試合記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◒</span>成長記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◌</span>AI相談サポート</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">⚙</span>アカウント設定</a>
+      </nav>
+      <a class="sidebar-link sidebar-link--logout" href="index.html"><span aria-hidden="true">↪</span>ログアウト</a>
+      <p class="sidebar-note">一球ずつ、昨日の自分を超えていく。</p>
+    </aside>
+    <main id="main-content" class="dashboard-main"><div class="dashboard-container records-container">
+      <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">COURTCYCLE / PRACTICE RECORDS</p><h1 id="page-title">練習記録</h1><p>日々の練習を振り返り、次回の課題と上達につなげましょう。</p></div><div class="intro-date"><span aria-hidden="true">●</span> 今日の記録を残す</div></section>
+      <section class="summary-grid" aria-label="今月の練習実績">
+        <article class="summary-card card"><span>今月の練習回数</span><strong id="summary-count">0回</strong><small>登録された記録から集計</small></article>
+        <article class="summary-card card"><span>今月の合計練習時間</span><strong id="summary-minutes">0分</strong><small id="summary-hours">0時間</small></article>
+        <article class="summary-card card"><span>平均達成度</span><strong id="summary-achievement">未記録</strong><small>達成度を登録した記録のみ</small></article>
+        <article class="summary-card card"><span>最終練習日</span><strong id="summary-last-date">未登録</strong><small>練習日が新しい記録</small></article>
+      </section>
+      <section class="record-form-card card" aria-labelledby="form-title"><div class="section-heading-row"><div><p class="section-kicker">ADD / EDIT RECORD</p><h2 id="form-title">練習記録を登録</h2></div><span class="required-note">* 必須</span></div>
+        <p class="form-description">練習した内容と気づきを入力すると、一覧とダッシュボードに反映されます。</p>
+        <form id="record-form" novalidate>
+          <input type="hidden" id="record-id" name="id">
+          <div class="form-grid">
+            <div class="form-field"><label for="practice-date">練習日 <span>*</span></label><input id="practice-date" name="practiceDate" type="date" required><p class="field-error" id="practice-date-error"></p></div>
+            <div class="form-field"><label for="record-title">練習タイトル <span>*</span></label><input id="record-title" name="title" type="text" maxlength="100" required placeholder="例：セカンドサーブ練習"><p class="field-error" id="record-title-error"></p></div>
+            <div class="form-field"><label for="record-location">練習場所</label><input id="record-location" name="location" type="text" maxlength="100" placeholder="例：市営テニスコート"><p class="field-error" id="record-location-error"></p></div>
+            <div class="form-field"><label for="skill-type">技術項目 <span>*</span></label><select id="skill-type" name="skillType" required><option value="">選択してください</option></select><p class="field-error" id="skill-type-error"></p></div>
+            <fieldset class="form-field menu-field"><legend>実施した練習メニュー <em>任意・複数選択可</em></legend><div id="menu-options" class="menu-options"></div><p class="field-error" id="menu-error"></p></fieldset>
+            <div class="form-field"><label for="duration-minutes">練習時間（分） <span>*</span></label><input id="duration-minutes" name="durationMinutes" type="number" min="1" max="1440" step="1" required placeholder="例：90"><p class="field-error" id="duration-minutes-error"></p></div>
+            <div class="form-field form-field--wide"><label for="content">練習内容 <span>*</span></label><textarea id="content" name="content" rows="4" maxlength="1000" required placeholder="行った練習や意識したことを入力してください"></textarea><p class="field-error" id="content-error"></p></div>
+            <div class="form-field"><label for="achievement-level">達成度 <em>任意・1〜5</em></label><select id="achievement-level" name="achievementLevel"><option value="">未評価</option><option value="1">1：達成できなかった</option><option value="2">2：あまり達成できなかった</option><option value="3">3：普通</option><option value="4">4：おおむね達成できた</option><option value="5">5：十分に達成できた</option></select><p class="field-error" id="achievement-level-error"></p></div>
+            <div class="form-field form-field--wide"><label for="good-points">良かった点</label><textarea id="good-points" name="goodPoints" rows="3" maxlength="500" placeholder="できたこと、続けたいこと"></textarea><p class="field-error" id="good-points-error"></p></div>
+            <div class="form-field form-field--wide"><label for="improvement-points">改善点</label><textarea id="improvement-points" name="improvementPoints" rows="3" maxlength="500" placeholder="次に見直したいこと"></textarea><p class="field-error" id="improvement-points-error"></p></div>
+            <div class="form-field form-field--wide"><label for="next-issue">次回の課題</label><textarea id="next-issue" name="nextIssue" rows="3" maxlength="500" placeholder="次の練習で意識すること"></textarea><p class="field-error" id="next-issue-error"></p></div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button class="btn btn-secondary" id="cancel-edit" type="button" hidden>編集をキャンセル</button><button class="btn btn-primary" id="save-record" type="submit">練習記録を保存</button></div>
+        </form>
+      </section>
+      <section class="records-list-section" aria-labelledby="list-title"><div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">RECORD LIST</p><h2 id="list-title">練習記録一覧</h2></div><p class="result-count" id="result-count" aria-live="polite"></p></div>
+        <section class="search-section card" aria-labelledby="search-title"><div class="section-heading-row"><div><p class="section-kicker">SEARCH & FILTER</p><h2 id="search-title">検索・絞り込み</h2></div><button class="btn btn-secondary btn-small" id="clear-filters" type="button">条件をクリア</button></div><form id="filter-form" class="filter-form" role="search"><div class="form-field"><label for="keyword">キーワード検索</label><input id="keyword" type="search" maxlength="100" placeholder="タイトル・場所・内容から検索" autocomplete="off"></div><div class="form-field"><label for="filter-skill">技術項目</label><select id="filter-skill"><option value="ALL">すべて</option></select></div><div class="form-field"><label for="start-date">開始日</label><input id="start-date" type="date"></div><div class="form-field"><label for="end-date">終了日</label><input id="end-date" type="date"></div><div class="form-field"><label for="sort-order">並べ替え</label><select id="sort-order"><option value="date-desc">日付が新しい順</option><option value="date-asc">日付が古い順</option></select></div></form><p class="filter-error" id="filter-error" role="alert"></p></section>
+        <div id="record-list" class="record-list-grid"></div><div id="empty-state" class="empty-state card" hidden><span class="empty-state__icon" aria-hidden="true">⌕</span><h3>該当する練習記録がありません</h3><p>条件を変えるか、新しい練習記録を登録してください。</p></div>
+      </section>
+    </div></main>
+  </div>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><div class="dialog-header"><div><p class="section-kicker">PRACTICE RECORD DETAIL</p><h2 id="detail-title"></h2></div><button class="dialog-close" type="button" data-detail-close aria-label="詳細を閉じる">×</button></div><div id="detail-content"></div><div class="dialog-actions"><button class="btn btn-secondary" type="button" data-detail-close>一覧に戻る</button></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
