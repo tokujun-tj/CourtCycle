@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleの試合記録。試合結果と振り返りを記録し、勝率や月別の傾向を確認できます。">
+  <title>試合記録 | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/match-records.css">
+  <script src="assets/js/match-records.js" defer></script>
+</head>
+<body class="dashboard-page match-page">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="dashboard-header"><div class="dashboard-header__inner">
+    <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+    <div class="user-menu"><span class="user-name">佐藤 健太</span><button class="profile-button" type="button" aria-label="プロフィールメニューを開く">佐</button></div>
+    <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar" aria-label="サイドメニューを開く"><span></span><span></span><span></span></button>
+  </div></header>
+  <div class="dashboard-layout">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="メインメニュー">
+      <div class="sidebar-heading"><span>MENU</span><button type="button" class="sidebar-close" data-sidebar-close aria-label="サイドメニューを閉じる">×</button></div>
+      <nav>
+        <a class="sidebar-link" href="dashboard.html"><span aria-hidden="true">▦</span>ダッシュボード</a>
+        <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
+        <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
+        <a class="sidebar-link" href="practice-records.html"><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link is-active" href="match-records.html" aria-current="page"><span aria-hidden="true">◎</span>試合記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◒</span>成長記録</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◌</span>AI相談サポート</a>
+        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">⚙</span>アカウント設定</a>
+      </nav>
+      <a class="sidebar-link sidebar-link--logout" href="index.html"><span aria-hidden="true">↪</span>ログアウト</a>
+      <p class="sidebar-note">一球ずつ、昨日の自分を超えていく。</p>
+    </aside>
+    <main id="main-content" class="dashboard-main"><div class="dashboard-container match-container">
+      <section class="page-intro" aria-labelledby="page-title"><div><p class="eyebrow">COURTCYCLE / MATCH RECORDS</p><h1 id="page-title">試合記録</h1><p>試合結果と振り返りを記録して、次の練習につなげましょう。</p></div><div class="intro-date"><span aria-hidden="true">●</span> 試合後の気づきを残す</div></section>
+
+    <section class="summary-grid match-summary" aria-label="試合実績サマリー">
+        <article class="summary-card card"><span>大会数</span><strong id="summary-tournaments">0大会</strong><small>登録された大会記録</small></article>
+        <article class="summary-card card"><span>総試合数</span><strong id="summary-total">0試合</strong><small>各大会の試合合計</small></article>
+        <article class="summary-card card"><span>勝利数</span><strong id="summary-wins">0勝</strong><small>結果が勝利の試合</small></article>
+        <article class="summary-card card"><span>敗戦数</span><strong id="summary-losses">0敗</strong><small>結果が敗戦の試合</small></article>
+        <article class="summary-card card"><span>勝率</span><strong id="summary-rate">未集計</strong><small>勝敗が確定した試合のみ</small></article>
+        <article class="summary-card card"><span>最終大会日</span><strong id="summary-last-date">未登録</strong><small>試合日が新しい大会</small></article>
+      </section>
+
+      <section class="record-form-card card" aria-labelledby="form-title"><div class="section-heading-row"><div><p class="section-kicker">ADD / EDIT MATCH</p><h2 id="form-title">試合記録を登録</h2></div><span class="required-note">* 必須</span></div>
+        <p class="form-description">大会・練習試合の結果と、次回に活かしたい気づきを入力してください。</p>
+        <form id="match-form" novalidate>
+          <input type="hidden" id="record-id" name="id">
+          <div class="form-grid">
+            <div class="form-field"><label for="match-date">試合日 <span>*</span></label><input id="match-date" name="matchDate" type="date" required><p class="field-error" id="match-date-error"></p></div>
+            <div class="form-field"><label for="match-name">大会名・試合名 <span>*</span></label><input id="match-name" name="matchName" type="text" maxlength="100" required placeholder="例：秋季市民大会"><p class="field-error" id="match-name-error"></p></div>
+            <div class="form-field"><label for="match-type">試合種別 <span>*</span></label><select id="match-type" name="matchType" required><option value="">選択してください</option><option value="公式大会、市民大会">公式大会、市民大会</option><option value="草トーナメント">草トーナメント</option><option value="練習試合">練習試合</option><option value="その他">その他</option></select><p class="field-error" id="match-type-error"></p></div>
+            <div class="form-field"><label for="match-format">試合形式 <span>*</span></label><select id="match-format" name="matchFormat" required><option value="">選択してください</option><option value="シングルス">シングルス</option><option value="ダブルス">ダブルス</option></select><p class="field-error" id="match-format-error"></p></div>
+            <fieldset class="matches-field form-field form-field--wide"><legend>各試合の結果 <span>*</span></legend><div id="match-inputs" class="match-inputs"></div><button class="btn btn-secondary add-match-button" id="add-match" type="button">＋ 試合を追加</button><p class="field-error" id="matches-error"></p></fieldset>
+            <div class="form-field form-field--wide"><label for="good-points">良かった点</label><textarea id="good-points" name="goodPoints" rows="3" maxlength="500" placeholder="できたこと、次も続けたいこと"></textarea><p class="field-error" id="good-points-error"></p></div>
+            <div class="form-field form-field--wide"><label for="reflection">反省点</label><textarea id="reflection" name="reflection" rows="3" maxlength="500" placeholder="うまくいかなかったこと、原因"></textarea><p class="field-error" id="reflection-error"></p></div>
+            <div class="form-field form-field--wide"><label for="next-issue">次回の課題</label><textarea id="next-issue" name="nextIssue" rows="3" maxlength="500" placeholder="次の練習や試合で意識すること"></textarea><p class="field-error" id="next-issue-error"></p></div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden>入力内容を確認してください。</p>
+          <div class="form-actions"><button class="btn btn-secondary" id="cancel-edit" type="button" hidden>編集をキャンセル</button><button class="btn btn-primary" id="save-record" type="submit">試合記録を保存</button></div>
+        </form>
+      </section>
+
+      <section class="analysis-grid" aria-labelledby="analysis-title"><div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">MATCH ANALYSIS</p><h2 id="analysis-title">試合結果の分析</h2></div></div>
+        <article class="analysis-card card"><h3>勝利と敗戦</h3><div class="pie-layout"><div id="result-chart" class="pie-chart" role="img" aria-label="勝利と敗戦の割合"></div><div class="legend" id="result-legend"></div></div><p class="chart-empty" id="result-empty" hidden>未集計</p></article>
+        <article class="analysis-card card"><h3>月別の勝率推移</h3><div class="chart-scroll"><svg id="monthly-chart" viewBox="0 0 720 280" role="img" aria-labelledby="monthly-chart-title monthly-chart-desc"><title id="monthly-chart-title">月別の勝率推移</title><desc id="monthly-chart-desc">勝敗が確定した試合の月別勝率</desc></svg></div><div class="chart-table-wrap"><table class="monthly-table"><caption>月別の試合数と勝率</caption><thead><tr><th scope="col">月</th><th scope="col">試合数</th><th scope="col">勝率</th></tr></thead><tbody id="monthly-table-body"></tbody></table></div><p class="chart-empty" id="monthly-empty" hidden>未集計</p></article>
+      </section>
+
+      <section class="records-list-section" aria-labelledby="list-title"><div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">RECORD LIST</p><h2 id="list-title">試合記録一覧</h2></div><p class="result-count" id="result-count" aria-live="polite"></p></div>
+        <section class="search-section card" aria-labelledby="search-title"><div class="section-heading-row"><div><p class="section-kicker">SEARCH & FILTER</p><h2 id="search-title">検索・絞り込み</h2></div><button class="btn btn-secondary btn-small" id="clear-filters" type="button">条件をクリア</button></div><form id="filter-form" class="filter-form" role="search"><div class="form-field form-field--keyword"><label for="keyword">大会名・試合名</label><input id="keyword" type="search" maxlength="100" placeholder="大会名・試合名で検索" autocomplete="off"></div><div class="form-field"><label for="filter-type">試合種別</label><select id="filter-type"><option value="ALL">すべて</option><option>公式大会、市民大会</option><option>草トーナメント</option><option>練習試合</option><option>その他</option></select></div><div class="form-field"><label for="filter-format">試合形式</label><select id="filter-format"><option value="ALL">すべて</option><option>シングルス</option><option>ダブルス</option></select></div><div class="form-field"><label for="filter-result">勝敗</label><select id="filter-result"><option value="ALL">すべて</option><option value="win">勝利</option><option value="loss">敗戦</option><option value="other">その他</option></select></div><div class="form-field"><label for="start-date">開始日</label><input id="start-date" type="date"></div><div class="form-field"><label for="end-date">終了日</label><input id="end-date" type="date"></div><div class="form-field"><label for="sort-order">並べ替え</label><select id="sort-order"><option value="date-desc">日付が新しい順</option><option value="date-asc">日付が古い順</option></select></div></form><p class="filter-error" id="filter-error" role="alert"></p></section>
+        <div id="record-list" class="record-list-grid"></div><div id="empty-state" class="empty-state card" hidden><span class="empty-state__icon" aria-hidden="true">⌕</span><h3>試合記録がありません</h3><p>条件を変えるか、新しい試合記録を登録してください。</p></div>
+      </section>
+    </div></main>
+  </div>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><div class="dialog-header"><div><p class="section-kicker">MATCH RECORD DETAIL</p><h2 id="detail-title"></h2></div><button class="dialog-close" type="button" data-detail-close aria-label="詳細を閉じる">×</button></div><div id="detail-content"></div><div class="dialog-actions"><button class="btn btn-secondary" type="button" data-detail-close>一覧に戻る</button><a class="btn btn-accent" id="practice-link" href="practice-menus.html">次回の課題から練習メニューを見る</a></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -29,8 +29,11 @@
   ];
   const $ = (selector) => document.querySelector(selector);
   const PRACTICE_STORAGE_KEY = 'courcycle.practiceRecords.v1';
+  const MATCH_STORAGE_KEY = 'courcycle.matchRecords.v1';
   const showToast = (message) => { const toast = $('#toast'); toast.textContent = message; toast.classList.add('is-visible'); window.setTimeout(() => toast.classList.remove('is-visible'), 2600); };
   function readPracticeRecords() { try { const records = JSON.parse(localStorage.getItem(PRACTICE_STORAGE_KEY) || '[]'); return Array.isArray(records) ? records : []; } catch { return []; } }
+  function readMatchRecords() { try { const raw = localStorage.getItem(MATCH_STORAGE_KEY); if (raw === null) return null; const records = JSON.parse(raw); return Array.isArray(records) ? records : []; } catch { return []; } }
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function getGoal() { try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? { ...sampleGoal, ...JSON.parse(saved) } : sampleGoal; } catch { return sampleGoal; } }
   function renderGoal(goal) {
@@ -50,13 +53,20 @@
     $('#practice-list').innerHTML = records.length ? records.map((record) => `<div class="record-item"><span class="record-date">2026/${record.date}</span><div><strong>${record.title}</strong><small>${record.detail}</small></div><span class="record-count">${record.badge}</span></div>`).join('') : '<p class="empty-state">未登録</p>';
     const count = $('#practice-record-count'); if (count) count.textContent = `${stored.length || practiceRecords.length}件`;
     const note = $('.data-note'); if (note && stored.length) note.textContent = '練習記録画面で登録したデータを表示しています。';
-    $('#match-list').innerHTML = matchRecords.map((record) => `<div class="record-item"><span class="record-date">2026/${record.date}</span><div><strong>${record.title}</strong><small>${record.detail}</small></div><span class="result ${record.className}">${record.result}</span></div>`).join('');
+    const savedMatches = readMatchRecords();
+    const matchStored = savedMatches ? savedMatches.sort((a,b) => String(b.matchDate).localeCompare(String(a.matchDate))) : [];
+    const matchItems = savedMatches !== null ? matchStored.slice(0,3).map((record) => ({ date: record.matchDate.replace(/-/g,'/'), title: record.matchName, detail: `${record.matchFormat} / ${record.score}`, result: record.result === 'win' ? '勝利' : record.result === 'loss' ? '敗戦' : 'その他', className: record.result })) : matchRecords;
+    $('#match-list').innerHTML = matchItems.length ? matchItems.map((record) => `<div class="record-item"><span class="record-date">${escapeHTML(record.date)}</span><div><strong>${escapeHTML(record.title)}</strong><small>${escapeHTML(record.detail)}</small></div><span class="result ${escapeHTML(record.className)}">${escapeHTML(record.result)}</span></div>`).join('') : '<p class="empty-state">未登録</p>';
+    const matchCount = $('#match-record-count'); if (matchCount) matchCount.textContent = `${savedMatches !== null ? matchStored.length : matchRecords.length}件`;
   }
   function renderActivityMetrics() {
-    const wins = sampleMatchData.filter((match) => match.result === 'win').length;
-    const losses = sampleMatchData.length - wins;
+    const storedMatches = readMatchRecords();
+    const matches = storedMatches !== null ? storedMatches : sampleMatchData;
+    const wins = matches.filter((match) => match.result === 'win').length;
+    const losses = matches.filter((match) => match.result === 'loss').length;
     const minutes = samplePracticeData.reduce((total, record) => total + record.minutes, 0);
-    $('#match-win-rate').textContent = `${Math.round((wins / sampleMatchData.length) * 100)}%`;
+    const decided = wins + losses;
+    $('#match-win-rate').textContent = decided ? `${(wins / decided * 100).toFixed(1)}%` : '未集計';
     $('#match-record').textContent = `${wins}勝${losses}敗`;
     const stored = readPracticeRecords(); const month = new Date().toISOString().slice(0,7); const current = stored.filter((record) => record.practiceDate.startsWith(month)); const storedMinutes = current.reduce((sum, record) => sum + Number(record.durationMinutes || 0), 0);
     $('#practice-count').textContent = `${stored.length ? current.length : samplePracticeData.length}回`;

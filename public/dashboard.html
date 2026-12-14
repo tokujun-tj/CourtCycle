@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/dashboard.js" defer></script>
+  <script src="assets/js/dashboard-match-sync.js" defer></script>
 </head>
 <body class="dashboard-page">
   <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
@@ -37,7 +38,7 @@
         <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
         <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
         <a class="sidebar-link" href="practice-records.html"><span aria-hidden="true">▤</span>練習記録</a>
-        <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◎</span>試合記録</a>
+          <a class="sidebar-link" href="match-records.html"><span aria-hidden="true">◎</span>試合記録</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◔</span>成長記録</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">◯</span>AI相談サポート</a>
         <a class="sidebar-link" href="#planned" data-planned><span aria-hidden="true">⚙</span>アカウント設定</a>
@@ -74,7 +75,7 @@
 
         <div class="records-grid">
           <section class="card record-card" aria-labelledby="practice-title"><div class="section-heading-row"><div><p class="section-kicker">PRACTICE</p><h2 id="practice-title">直近の練習記録</h2></div><span class="record-count" id="practice-record-count">0件</span></div><div class="record-list" id="practice-list"></div><div class="record-footer"><a class="inline-link" href="practice-records.html">練習記録一覧を見る →</a><a class="btn btn-primary btn-small" href="practice-records.html">練習を記録する</a></div></section>
-          <section class="card record-card" aria-labelledby="match-title"><div class="section-heading-row"><div><p class="section-kicker">MATCH</p><h2 id="match-title">直近の試合記録</h2></div><span class="record-count">10件</span></div><div class="record-list" id="match-list"></div><div class="record-footer"><a class="inline-link" href="#planned" data-planned>試合記録一覧を見る →</a><button class="btn btn-primary btn-small" type="button" data-planned>試合を記録する</button></div></section>
+          <section class="card record-card" aria-labelledby="match-title"><div class="section-heading-row"><div><p class="section-kicker">MATCH</p><h2 id="match-title">直近の試合記録</h2></div><span class="record-count" id="match-record-count">0件</span></div><div class="record-list" id="match-list"></div><div class="record-footer"><a class="inline-link" href="match-records.html">試合記録一覧を見る →</a><a class="btn btn-primary btn-small" href="match-records.html">試合を記録する</a></div></section>
         </div>
         <p class="data-note"><span aria-hidden="true">ⓘ</span> 現在表示されている記録はサンプルデータです。将来的に練習記録・試合記録・技術力分析のデータと連携します。</p>
       </div>
