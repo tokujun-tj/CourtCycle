@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/common.css">
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <link rel="stylesheet" href="assets/css/match-records.css">
-  <script src="assets/js/match-records.js" defer></script>
+  <script src="assets/js/match-records-practice.js" defer></script>
 </head>
 <body class="dashboard-page match-page">
   <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
@@ -55,9 +55,10 @@
           <input type="hidden" id="record-id" name="id">
           <div class="form-grid">
             <div class="form-field"><label for="match-date">試合日 <span>*</span></label><input id="match-date" name="matchDate" type="date" required><p class="field-error" id="match-date-error"></p></div>
-            <div class="form-field"><label for="match-name">大会名・試合名 <span>*</span></label><input id="match-name" name="matchName" type="text" maxlength="100" required placeholder="例：秋季市民大会"><p class="field-error" id="match-name-error"></p></div>
+            <div class="form-field" id="match-name-field"><label for="match-name">大会名・試合名 <span>*</span></label><input id="match-name" name="matchName" type="text" maxlength="100" required placeholder="例：秋季市民大会"><p class="field-error" id="match-name-error"></p></div>
             <div class="form-field"><label for="match-type">試合種別 <span>*</span></label><select id="match-type" name="matchType" required><option value="">選択してください</option><option value="公式大会、市民大会">公式大会、市民大会</option><option value="草トーナメント">草トーナメント</option><option value="練習試合">練習試合</option><option value="その他">その他</option></select><p class="field-error" id="match-type-error"></p></div>
             <div class="form-field"><label for="match-format">試合形式 <span>*</span></label><select id="match-format" name="matchFormat" required><option value="">選択してください</option><option value="シングルス">シングルス</option><option value="ダブルス">ダブルス</option></select><p class="field-error" id="match-format-error"></p></div>
+            <div class="form-field practice-location-field" id="practice-location-field" hidden><label for="practice-location">練習場所</label><input id="practice-location" name="practiceLocation" type="text" maxlength="100" placeholder="例：市営テニスコート"><p class="field-error" id="practice-location-error"></p></div>
             <fieldset class="matches-field form-field form-field--wide"><legend>各試合の結果 <span>*</span></legend><div id="match-inputs" class="match-inputs"></div><button class="btn btn-secondary add-match-button" id="add-match" type="button">＋ 試合を追加</button><p class="field-error" id="matches-error"></p></fieldset>
             <div class="form-field form-field--wide"><label for="good-points">良かった点</label><textarea id="good-points" name="goodPoints" rows="3" maxlength="500" placeholder="できたこと、次も続けたいこと"></textarea><p class="field-error" id="good-points-error"></p></div>
             <div class="form-field form-field--wide"><label for="reflection">反省点</label><textarea id="reflection" name="reflection" rows="3" maxlength="500" placeholder="うまくいかなかったこと、原因"></textarea><p class="field-error" id="reflection-error"></p></div>
