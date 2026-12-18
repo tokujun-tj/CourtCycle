@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleのアカウント設定。プロフィールやアカウント情報を管理できます。">
+  <title>アカウント設定 | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <script src="assets/js/profile-sync.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
+</head>
+<body class="dashboard-page account-page">
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="dashboard-header">
+    <div class="dashboard-header__inner">
+      <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+      <div class="user-menu"><span class="user-name">佐藤健太</span><button class="profile-button" type="button" aria-label="プロフィールメニュー">佐</button></div>
+      <button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar" aria-label="サイドメニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+    <aside id="dashboard-sidebar" class="dashboard-sidebar" aria-label="メインメニュー">
+      <div class="sidebar-heading"><span>MENU</span><button type="button" class="sidebar-close" data-sidebar-close aria-label="サイドメニューを閉じる">×</button></div>
+      <nav>
+        <a class="sidebar-link" href="dashboard.html"><span aria-hidden="true">▦</span>ダッシュボード</a>
+        <a class="sidebar-link" href="skill-analysis.html"><span aria-hidden="true">◈</span>技術力分析</a>
+        <a class="sidebar-link" href="practice-menus.html"><span aria-hidden="true">▣</span>練習メニュー</a>
+        <a class="sidebar-link" href="practice-records.html"><span aria-hidden="true">▤</span>練習記録</a>
+        <a class="sidebar-link" href="match-records.html"><span aria-hidden="true">◎</span>試合記録</a>
+        <a class="sidebar-link" href="growth-records.html"><span aria-hidden="true">◔</span>成長記録</a>
+        <a class="sidebar-link" href="ai-support.html"><span aria-hidden="true">◌</span>AI相談サポート</a>
+        <a class="sidebar-link is-active" href="account.html" aria-current="page"><span aria-hidden="true">⚙</span>アカウント設定</a>
+      </nav>
+      <a class="sidebar-link sidebar-link--logout" href="login.html" data-logout><span aria-hidden="true">↪</span>ログアウト</a>
+      <p class="sidebar-note">一球ずつ、昨日の自分を超えていく。</p>
+    </aside>
+
+    <main id="main-content" class="dashboard-main">
+      <div class="account-container">
+        <section class="page-intro" aria-labelledby="page-title">
+          <div><p class="eyebrow">COURTCYCLE / ACCOUNT</p><h1 id="page-title">アカウント設定</h1><p>プロフィールやアカウント情報を管理できます。</p></div>
+        </section>
+
+        <div class="account-grid">
+          <section class="account-card card" aria-labelledby="profile-title">
+            <div class="section-heading-row"><div><p class="section-kicker">PROFILE</p><h2 id="profile-title">プロフィール設定</h2></div></div>
+            <p class="card-description">登録内容を確認・変更できます。</p>
+            <div class="demo-notice" role="note"><strong>デモ用プロフィール</strong><p>ここで変更したプロフィールは、このブラウザのセッション中だけ保持されます。テスト用ログイン認証情報とは別に管理されます。</p></div>
+            <form id="profile-form" novalidate>
+              <div class="account-field"><label for="username">ユーザー名 <span class="required">必須</span></label><input id="username" name="username" type="text" autocomplete="name" maxlength="50" aria-describedby="username-error" required><p class="field-error" id="username-error" role="alert"></p></div>
+              <div class="account-field"><label for="email">メールアドレス <span class="required">必須</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" aria-describedby="email-error" required><p class="field-error" id="email-error" role="alert"></p></div>
+              <div class="account-field"><label for="tennis-level">テニスレベル <span class="required">必須</span></label><select id="tennis-level" name="tennis-level" aria-describedby="tennis-level-error" required><option value="">選択してください</option><option value="初級">初級</option><option value="中級">中級</option><option value="中上級">中上級</option><option value="上級">上級</option></select><p class="field-error" id="tennis-level-error" role="alert"></p></div>
+              <div class="account-field"><label for="tennis-history">テニス歴（年） <span class="optional">任意</span></label><input id="tennis-history" name="tennis-history" type="number" min="0" max="100" step="1" inputmode="numeric" aria-describedby="tennis-history-help tennis-history-error"><p class="field-help" id="tennis-history-help">0～100年の整数で入力してください。</p><p class="field-error" id="tennis-history-error" role="alert"></p></div>
+              <p class="form-error" id="profile-error" role="alert" hidden></p><p class="success-message" id="profile-success" role="status" tabindex="-1" hidden>プロフィールを更新しました。</p>
+              <div class="account-actions"><button class="btn btn-secondary" id="profile-cancel" type="button">キャンセル</button><button class="btn btn-primary" type="submit">変更を保存</button></div>
+            </form>
+          </section>
+
+          <section class="account-card card" aria-labelledby="password-title">
+            <div class="section-heading-row"><div><p class="section-kicker">SECURITY</p><h2 id="password-title">パスワード変更</h2></div></div>
+            <p class="card-description">入力チェックのみのデモ機能です。実際のパスワードは変更されません。</p>
+            <div class="demo-notice demo-notice--security" role="note"><strong>デモ機能</strong><p>パスワードは保存・送信されず、既存のテストアカウントのログイン情報も変更しません。</p></div>
+            <form id="password-form" novalidate>
+              <div class="account-field"><label for="current-password">現在のパスワード <span class="required">必須</span></label><div class="password-control"><input id="current-password" name="current-password" type="password" autocomplete="current-password" aria-describedby="current-password-error" required><button class="password-toggle" type="button" data-password-toggle aria-label="現在のパスワードを表示" aria-pressed="false">表示</button></div><p class="field-error" id="current-password-error" role="alert"></p></div>
+              <div class="account-field"><label for="new-password">新しいパスワード <span class="required">必須</span></label><div class="password-control"><input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="64" aria-describedby="new-password-help new-password-error" required><button class="password-toggle" type="button" data-password-toggle aria-label="新しいパスワードを表示" aria-pressed="false">表示</button></div><p class="field-help" id="new-password-help">8文字以上64文字以内で入力してください。</p><p class="field-error" id="new-password-error" role="alert"></p></div>
+              <div class="account-field"><label for="new-password-confirm">新しいパスワード（確認） <span class="required">必須</span></label><div class="password-control"><input id="new-password-confirm" name="new-password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="64" aria-describedby="new-password-confirm-error" required><button class="password-toggle" type="button" data-password-toggle aria-label="新しいパスワード確認を表示" aria-pressed="false">表示</button></div><p class="field-error" id="new-password-confirm-error" role="alert"></p></div>
+              <p class="form-error" id="password-error" role="alert" hidden></p><p class="success-message" id="password-success" role="status" tabindex="-1" hidden>入力チェックが完了しました。デモのため、パスワードは変更されていません。</p><button class="btn btn-primary password-submit" type="submit">パスワード変更</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="account-card account-card--danger card" aria-labelledby="danger-title"><div class="section-heading-row"><div><p class="section-kicker">ACCOUNT CONTROL</p><h2 id="danger-title">アカウント管理</h2></div></div><p class="card-description">ログアウトやアカウント削除を行えます。</p><div class="danger-actions"><div><h3>ログアウト</h3><p>このセッションの仮ログイン状態を解除してログイン画面へ移動します。記録データは削除されません。</p><button class="btn btn-secondary" type="button" data-logout-button>ログアウト</button></div><div class="delete-area"><h3>アカウント削除</h3><p>アカウント削除はバックエンド実装時に対応します。今回は確認ダイアログのみのデモ機能です。</p><button class="btn btn-danger" type="button" data-delete-account>アカウント削除</button></div></div></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="account-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title"><form method="dialog"><h2 id="confirm-dialog-title">確認</h2><p id="confirm-dialog-message"></p><div class="dialog-actions"><button class="btn btn-secondary" value="cancel" data-dialog-cancel>キャンセル</button><button class="btn btn-primary" value="confirm" id="dialog-confirm">実行する</button></div></form></dialog>
+  <footer class="site-footer account-footer"><div class="container footer-inner"><a class="logo" href="index.html">CourtCycle</a><nav aria-label="フッターナビゲーション"><a href="#planned">利用規約</a><a href="#planned">プライバシーポリシー</a><a href="mailto:info@example.com">お問い合わせ</a></nav><small>© CourtCycle</small></div></footer>
+</body>
+</html>
