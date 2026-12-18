@@ -10,7 +10,7 @@
   const uid=()=>`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
   const sampleEval={id:'sample-eval-1',userId:'local-user',evaluationDate:'2026-12-10',forehand:4,backhand:3,serve:3,returnScore:4,volley:3,smash:3,mental:4,comment:'リターンの安定感が出てきました。'};
   const sampleMeasures=[{id:'sample-measure-1',userId:'local-user',measurementDate:'2026-12-12',skillType:'SECOND_SERVE',attemptCount:20,successCount:16,notes:'セカンドサーブの入れ込みを確認'},{id:'sample-measure-2',userId:'local-user',measurementDate:'2026-12-08',skillType:'FIRST_SERVE',attemptCount:20,successCount:14,notes:''}];
-  function getEvaluations(){let a=read(EVAL_KEY,null);if(a===null){a=[sampleEval];write(EVAL_KEY,a)}if(!Array.isArray(a))return[];const migrated=a.map(item=>item.smash===undefined?{...item,smash:3}:item);if(migrated.some((item,index)=>item!==a[index]))write(EVAL_KEY,migrated);return migrated}
+  function getEvaluations(){let a=read(EVAL_KEY,null);if(a===null){a=[sampleEval];write(EVAL_KEY,a)}if(!Array.isArray(a))return[];return a}
   function getMeasurements(){let a=read(MEASURE_KEY,null);if(a===null){a=sampleMeasures;write(MEASURE_KEY,a)}return Array.isArray(a)?a:[]}
   function dateLabel(v){return v?new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(`${v}T00:00:00`)): '—'}
   function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
