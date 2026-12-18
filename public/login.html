@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleのログイン画面。テニスの記録・分析・改善をはじめましょう。">
+  <title>ログイン | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+  <script src="assets/js/login.js" defer></script>
+</head>
+<body class="login-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header login-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+      <a class="header-home-link" href="index.html">トップページへ</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="login-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">COURTCYCLE / LOGIN</p>
+      <h1 id="login-title">ログイン</h1>
+      <p class="login-lead">アカウントにログインして、テニスの上達を続けましょう。</p>
+
+      <div class="demo-notice" role="note">
+        <strong>デモ用ログイン</strong>
+        <p>フロントエンド動作確認用の架空アカウントです。実際の認証情報は入力しないでください。</p>
+        <p class="demo-account">メール：test1@example.com<br>パスワード：CourtCycle2026!</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label for="email">メールアドレス <span class="required">必須</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" aria-describedby="email-error" required>
+          <p class="field-error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="password">パスワード <span class="required">必須</span></label>
+          <div class="password-control">
+            <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" required>
+            <button id="password-toggle" class="password-toggle" type="button" aria-label="パスワードを表示" aria-pressed="false">表示</button>
+          </div>
+          <p class="field-error" id="password-error" role="alert"></p>
+        </div>
+
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-primary login-submit" type="submit">ログイン</button>
+      </form>
+
+      <div class="login-links">
+        <p>アカウントをお持ちでない方</p>
+        <a class="register-link" href="register.html">新規登録はこちら</a>
+        <a class="back-link" href="index.html">トップページに戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer login-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">CourtCycle</a>
+      <nav aria-label="フッターナビゲーション">
+        <a href="#planned">利用規約</a>
+        <a href="#planned">プライバシーポリシー</a>
+        <a href="mailto:info@example.com">お問い合わせ</a>
+      </nav>
+      <small>© CourtCycle</small>
+    </div>
+  </footer>
+</body>
+</html>

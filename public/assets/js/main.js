@@ -2,6 +2,12 @@
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#global-nav');
+
+  // デモログアウト時は保存した認証状態だけを破棄します。利用者の記録データは変更しません。
+  document.querySelectorAll('.sidebar-link--logout').forEach((link) => {
+    link.addEventListener('click', () => sessionStorage.removeItem('courtcycleDemoAuthenticated'));
+  });
+
   if (!toggle || !navigation) return;
 
   const closeMenu = () => {
