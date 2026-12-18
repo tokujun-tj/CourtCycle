@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourtCycleのデモ用新規登録画面。アカウント情報とテニスプロフィールを登録できます。">
+  <title>新規登録 | CourtCycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/register.css">
+  <script src="assets/js/register.js" defer></script>
+</head>
+<body class="register-page">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header login-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="CourtCycle トップページ">CourtCycle</a>
+      <a class="header-home-link" href="index.html">トップページへ</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="register-main">
+    <section class="register-card" aria-labelledby="register-title">
+      <p class="eyebrow">COURTCYCLE / REGISTER</p>
+      <h1 id="register-title">新規登録</h1>
+      <p class="register-lead">アカウント情報とテニスプロフィールを登録しましょう。</p>
+
+      <div class="demo-notice" role="note">
+        <strong>デモ用の新規登録機能です</strong>
+        <p>入力内容はこのブラウザのセッション中だけ保持されます。実際の個人情報や、普段使用しているパスワードは入力しないでください。</p>
+      </div>
+
+      <div id="register-success" class="success-message" role="status" tabindex="-1" hidden>
+        <strong>デモ登録が完了しました。</strong>
+        <p>プロフィールを保存しました。登録したパスワードではログインできませんので、ログイン画面のテストアカウントをご利用ください。</p>
+        <a class="btn btn-primary success-login-link" href="login.html">ログイン画面へ</a>
+      </div>
+
+      <form id="register-form" novalidate>
+        <div class="form-field">
+          <label for="username">ユーザー名 <span class="required">必須</span></label>
+          <input id="username" name="username" type="text" autocomplete="name" maxlength="50" aria-describedby="username-help username-error" required>
+          <p class="field-help" id="username-help">50文字以内で入力してください。</p>
+          <p class="field-error" id="username-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="email">メールアドレス <span class="required">必須</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" aria-describedby="email-error" required>
+          <p class="field-error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="password">パスワード <span class="required">必須</span></label>
+          <div class="password-control">
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" aria-describedby="password-help password-error" required>
+            <button id="password-toggle" class="password-toggle" type="button" aria-label="パスワードを表示" aria-pressed="false">表示</button>
+          </div>
+          <p class="field-help" id="password-help">8文字以上64文字以内で入力してください。</p>
+          <p class="field-error" id="password-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="password-confirm">パスワード確認 <span class="required">必須</span></label>
+          <div class="password-control">
+            <input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="64" aria-describedby="password-confirm-error" required>
+            <button id="password-confirm-toggle" class="password-toggle" type="button" aria-label="パスワード確認を表示" aria-pressed="false">表示</button>
+          </div>
+          <p class="field-error" id="password-confirm-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="tennis-level">テニスレベル <span class="required">必須</span></label>
+          <select id="tennis-level" name="tennis-level" autocomplete="off" aria-describedby="tennis-level-error" required>
+            <option value="">選択してください</option>
+            <option value="初級">初級</option>
+            <option value="中級">中級</option>
+            <option value="中上級">中上級</option>
+            <option value="上級">上級</option>
+          </select>
+          <p class="field-error" id="tennis-level-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="tennis-history">テニス歴（年） <span class="optional">任意</span></label>
+          <input id="tennis-history" name="tennis-history" type="number" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" aria-describedby="tennis-history-help tennis-history-error">
+          <p class="field-help" id="tennis-history-help">0～100年の整数で入力してください。</p>
+          <p class="field-error" id="tennis-history-error" role="alert"></p>
+        </div>
+
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <button id="register-submit" class="btn btn-primary register-submit" type="submit">デモ登録する</button>
+      </form>
+
+      <div class="register-links">
+        <p>すでにアカウントをお持ちの方</p>
+        <a class="login-link" href="login.html">ログイン画面へ</a>
+        <a class="back-link" href="index.html">トップページに戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer login-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">CourtCycle</a>
+      <nav aria-label="フッターナビゲーション">
+        <a href="#planned">利用規約</a>
+        <a href="#planned">プライバシーポリシー</a>
+        <a href="mailto:info@example.com">お問い合わせ</a>
+      </nav>
+      <small>© CourtCycle</small>
+    </div>
+  </footer>
+</body>
+</html>
