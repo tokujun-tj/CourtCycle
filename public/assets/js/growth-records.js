@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const KEYS={eval:'courcycle.skillEvaluations.v1',measure:'courcycle.skillMeasurements.v1',practice:'courcycle.practiceRecords.v1',match:'courcycle.matchRecords.v1',goal:'courcycle.dashboard.goal.v1'};
-  const skills={forehand:'フォアハンド',backhand:'バックハンド',serve:'サーブ',returnScore:'リターン',volley:'ボレー',mental:'メンタル'};
+  const skills={forehand:'フォアハンド',backhand:'バックハンド',serve:'サーブ',returnScore:'リターン',volley:'ボレー',smash:'スマッシュ',mental:'メンタル'};
   const measures={FOREHAND:'フォアハンド',BACKHAND:'バックハンド',FIRST_SERVE:'ファーストサーブ',SECOND_SERVE:'セカンドサーブ',RETURN:'リターン',VOLLEY:'ボレー',SMASH:'スマッシュ'};
   const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const read=(key, fallback=[])=>{try{const raw=localStorage.getItem(key);const value=raw===null?fallback:JSON.parse(raw);return Array.isArray(value)||typeof value==='object'&&value!==null?value:fallback}catch{return fallback}};
