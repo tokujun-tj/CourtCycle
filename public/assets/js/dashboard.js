@@ -2,7 +2,10 @@
   'use strict';
   const STORAGE_KEY = 'courcycle.dashboard.goal.v1';
   const sampleGoal = { name: '市民大会ベスト8進出', focus: 'セカンドサーブの安定性向上', rate: 60 };
-  let growthData = [60, 65, 63, 72, 75, 80];
+  const EVALUATION_STORAGE_KEY = 'courcycle.skillEvaluations.v1';
+  const MEASUREMENT_STORAGE_KEY = 'courcycle.skillMeasurements.v1';
+  const EVALUATION_SKILLS = [['forehand', 'フォアハンド'], ['backhand', 'バックハンド'], ['serve', 'サーブ'], ['returnScore', 'リターン'], ['volley', 'ボレー'], ['smash', 'スマッシュ'], ['mental', 'メンタル']];
+  const MEASUREMENT_SKILLS = { FOREHAND: 'フォアハンド', BACKHAND: 'バックハンド', FIRST_SERVE: 'ファーストサーブ', SECOND_SERVE: 'セカンドサーブ', RETURN: 'リターン', VOLLEY: 'ボレー', SMASH: 'スマッシュ' };
   const samplePracticeData = [
     { date: '12/08', title: 'セカンドサーブ練習', detail: '120分 / サーブ', badge: '課題練習', minutes: 120 },
     { date: '12/05', title: 'ストローク基礎', detail: '90分 / ラリー', badge: '基礎練習', minutes: 90 },
@@ -71,31 +74,38 @@
     const stored = readPracticeRecords(); const month = new Date().toISOString().slice(0,7); const current = stored.filter((record) => record.practiceDate.startsWith(month)); const storedMinutes = current.reduce((sum, record) => sum + Number(record.durationMinutes || 0), 0);
     $('#practice-count').textContent = `${stored.length ? current.length : samplePracticeData.length}回`;
     $('#practice-hours').textContent = `${Math.round((stored.length ? storedMinutes : minutes) / 60)}時間`;
+    const serveRecords = readArray(MEASUREMENT_STORAGE_KEY).filter((item) => (item.skillType === 'FIRST_SERVE' || item.skillType === 'SECOND_SERVE') && measurementRate(item) !== null).sort((a, b) => String(b.measurementDate).localeCompare(String(a.measurementDate)));
+    $('#dashboard-serve-rate').textContent = serveRecords.length ? `${measurementRate(serveRecords[0]).toFixed(1)}%` : '未測定';
   }
-  function syncSkillMeasurement() {
-    try {
-      const records = JSON.parse(localStorage.getItem('courcycle.skillMeasurements.v1') || '[]');
-      const serves = records.filter((item) => item.skillType === 'FIRST_SERVE' || item.skillType === 'SECOND_SERVE')
-        .sort((a, b) => String(b.measurementDate).localeCompare(String(a.measurementDate)));
-      if (!serves.length) return;
-      const latest = serves[0];
-      const rate = Number((latest.successCount / latest.attemptCount * 100).toFixed(1));
-      const metric = $('#dashboard-serve-rate');
-      if (metric) metric.textContent = `${rate}%`;
-      growthData = [...growthData.slice(0, -1), rate];
-    } catch { /* 技術測定が未登録の場合はサンプル表示を維持 */ }
+  function readArray(key) { try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } }
+  function latestEvaluation() { return readArray(EVALUATION_STORAGE_KEY).filter((item) => item && item.evaluationDate).sort((a, b) => String(b.evaluationDate).localeCompare(String(a.evaluationDate)))[0] || null; }
+  function renderRadar() {
+    const svg = $('#skill-radar-chart'); const item = latestEvaluation(); const cx = 210; const cy = 170; const radius = 112; const count = EVALUATION_SKILLS.length;
+    const point = (value, index, scale = 1) => { const angle = -Math.PI / 2 + (Math.PI * 2 * index / count); return [cx + Math.cos(angle) * radius * scale * (value / 5), cy + Math.sin(angle) * radius * scale * (value / 5)]; };
+    const axisPoint = (index, scale = 1) => { const angle = -Math.PI / 2 + (Math.PI * 2 * index / count); return [cx + Math.cos(angle) * radius * scale, cy + Math.sin(angle) * radius * scale]; };
+    let markup = '<title id="radar-title">技術力自己評価のレーダーチャート</title><desc id="radar-description">フォアハンド、バックハンド、サーブ、リターン、ボレー、スマッシュ、メンタルの自己評価</desc>';
+    [1, 2, 3, 4, 5].forEach((level) => markup += `<polygon points="${EVALUATION_SKILLS.map((_, i) => axisPoint(i, level / 5).join(',')).join(' ')}" fill="none" stroke="#D6E3DA"/>`);
+    EVALUATION_SKILLS.forEach(([, label], index) => { const p = axisPoint(index, 1); const lp = axisPoint(index, 1.18); markup += `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#D6E3DA"/><text x="${lp[0]}" y="${lp[1]}" text-anchor="middle" dominant-baseline="middle" fill="#26332C" font-size="13" font-weight="700">${label}</text>`; });
+    const values = item ? EVALUATION_SKILLS.map(([key]) => { const value = Number(item[key]); return Number.isFinite(value) && value >= 1 && value <= 5 ? value : null; }) : [];
+    if (values.length && values.every((value) => value !== null)) markup += `<polygon points="${values.map((value, index) => point(value, index).join(',')).join(' ')}" fill="rgba(40,120,91,.25)" stroke="#28785B" stroke-width="3"/>`;
+    values.forEach((value, index) => { if (value === null) return; const p = point(value, index); markup += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#C8E65C" stroke="#205740" stroke-width="2"><title>${EVALUATION_SKILLS[index][1]} ${value} / 5</title></circle>`; });
+    if (!item) { markup += '<text x="210" y="175" text-anchor="middle" fill="#52645A" font-size="16">未評価</text>'; $('#skill-radar-date').textContent = '未評価'; $('#skill-radar-status').textContent = '技術力分析で自己評価を登録すると表示されます。'; } else { $('#skill-radar-date').textContent = `${item.evaluationDate} の最新評価`; $('#skill-radar-status').textContent = values.some((value) => value === null) ? '未評価の項目は表示していません。' : '技術力分析の最新の自己評価を表示しています。'; }
+    svg.innerHTML = markup;
   }
+  function measurementRate(item) { const attempts = Number(item.attemptCount); const successes = Number(item.successCount); return Number.isFinite(attempts) && attempts > 0 && Number.isFinite(successes) ? Math.max(0, Math.min(100, successes / attempts * 100)) : null; }
   function renderChart() {
-    const svg = $('#growth-chart'); const width = 720; const height = 260; const plot = { left: 42, right: 18, top: 20, bottom: 44 }; const innerW = width - plot.left - plot.right; const innerH = height - plot.top - plot.bottom;
-    const x = (i) => plot.left + (innerW * i / (growthData.length - 1)); const y = (v) => plot.top + innerH * (1 - v / 100);
-    let markup = '';
-    [0, 25, 50, 75, 100].forEach((value) => { const yy = y(value); markup += `<line x1="${plot.left}" y1="${yy}" x2="${width - plot.right}" y2="${yy}" stroke="#D6E3DA" stroke-width="1"/><text x="${plot.left - 10}" y="${yy + 4}" text-anchor="end" fill="#52645A" font-size="11">${value}%</text>`; });
-    const points = growthData.map((value, i) => `${x(i)},${y(value)}`).join(' '); markup += `<polyline points="${points}" fill="none" stroke="#28785B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    growthData.forEach((value, i) => { markup += `<circle cx="${x(i)}" cy="${y(value)}" r="6" fill="#C8E65C" stroke="#205740" stroke-width="2"/><text x="${x(i)}" y="${y(value) - 14}" text-anchor="middle" fill="#26332C" font-size="12" font-weight="700">${value}%</text><text x="${x(i)}" y="${height - 12}" text-anchor="middle" fill="#52645A" font-size="11">${i + 1}か月目</text>`; });
-    svg.insertAdjacentHTML('beforeend', markup); $('#growth-table-body').innerHTML = growthData.map((value, i) => `<tr><th scope="row">${i + 1}か月目</th><td>${value}%</td></tr>`).join('');
+    const selected = $('#growth-measure-select').value; const label = MEASUREMENT_SKILLS[selected]; const records = readArray(MEASUREMENT_STORAGE_KEY).filter((item) => item && item.measurementDate && item.skillType === selected && measurementRate(item) !== null);
+    const byMonth = new Map(); records.forEach((item) => { const key = String(item.measurementDate).slice(0, 7); const current = byMonth.get(key) || { attempts: 0, successes: 0 }; current.attempts += Number(item.attemptCount); current.successes += Number(item.successCount); byMonth.set(key, current); });
+    const data = [...byMonth.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, totals]) => ({ month, value: totals.successes / totals.attempts * 100 }));
+    $('#growth-table-caption').textContent = `${label}の成功率（月別）`;
+    const svg = $('#growth-chart'); const width = 720; const height = 260; const plot = { left: 42, right: 18, top: 20, bottom: 44 }; const innerW = width - plot.left - plot.right; const innerH = height - plot.top - plot.bottom; const x = (i) => plot.left + (data.length < 2 ? innerW / 2 : innerW * i / (data.length - 1)); const y = (value) => plot.top + innerH * (1 - value / 100);
+    let markup = `<title id="chart-title">${label}の成功率の推移</title><desc id="chart-description">測定データを測定年月ごとに集計した成功率</desc>`;
+    [0, 25, 50, 75, 100].forEach((value) => { const yy = y(value); markup += `<line x1="${plot.left}" y1="${yy}" x2="${width - plot.right}" y2="${yy}" stroke="#D6E3DA"/><text x="${plot.left - 10}" y="${yy + 4}" text-anchor="end" fill="#52645A" font-size="11">${value}%</text>`; });
+    if (!data.length) { markup += '<text x="360" y="135" text-anchor="middle" fill="#52645A" font-size="16">測定データがありません</text>'; $('#growth-table-body').innerHTML = '<tr><td colspan="2">測定データがありません</td></tr>'; } else { if (data.length > 1) markup += `<polyline points="${data.map((item, i) => `${x(i)},${y(item.value)}`).join(' ')}" fill="none" stroke="#28785B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; data.forEach((item, i) => { markup += `<circle cx="${x(i)}" cy="${y(item.value)}" r="6" fill="#C8E65C" stroke="#205740" stroke-width="2"/><text x="${x(i)}" y="${y(item.value) - 14}" text-anchor="middle" fill="#26332C" font-size="12" font-weight="700">${item.value.toFixed(1)}%</text><text x="${x(i)}" y="${height - 12}" text-anchor="middle" fill="#52645A" font-size="11">${item.month}</text>`; }); $('#growth-table-body').innerHTML = data.map((item) => `<tr><th scope="row">${item.month}</th><td>${item.value.toFixed(1)}%</td></tr>`).join(''); }
+    svg.innerHTML = markup;
   }
   function setupSidebar() { const toggle = $('.dashboard-menu-toggle'); const sidebar = $('#dashboard-sidebar'); const overlay = $('[data-sidebar-overlay]'); const close = () => { sidebar.classList.remove('is-open'); overlay.hidden = true; toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'サイドメニューを開く'); }; toggle.addEventListener('click', () => { const open = !sidebar.classList.contains('is-open'); sidebar.classList.toggle('is-open', open); overlay.hidden = !open; toggle.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'サイドメニューを閉じる' : 'サイドメニューを開く'); }); $('[data-sidebar-close]').addEventListener('click', close); overlay.addEventListener('click', close); document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); }); window.matchMedia('(min-width: 768px)').addEventListener('change', close); }
   function setupGoal() { document.querySelectorAll('[data-goal-edit]').forEach((button) => button.addEventListener('click', openGoalDialog)); document.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', closeGoalDialog)); $('#goal-form').addEventListener('submit', (event) => { event.preventDefault(); const name = $('#goal-input').value.trim(); const focus = $('#focus-input').value.trim(); const rate = Number($('#rate-input').value); const error = $('#form-error'); if (!name || !focus || !Number.isInteger(rate) || rate < 0 || rate > 100) { error.textContent = '目標と重点課題を入力し、達成率は0〜100の整数で入力してください。'; error.hidden = false; return; } const goal = { name, focus, rate }; localStorage.setItem(STORAGE_KEY, JSON.stringify(goal)); renderGoal(goal); closeGoalDialog(); showToast('目標を保存しました。'); }); $('[data-goal-delete]').addEventListener('click', () => { if (!confirm('登録した目標を削除しますか？')) return; localStorage.removeItem(STORAGE_KEY); renderGoal(sampleGoal); showToast('目標を削除しました。サンプルデータに戻しました。'); }); }
   function setupPlannedLinks() { document.querySelectorAll('[data-planned]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); showToast('この画面は実装予定です。'); })); }
-  document.addEventListener('DOMContentLoaded', () => { renderGoal(getGoal()); renderRecords(); syncSkillMeasurement(); renderActivityMetrics(); renderChart(); setupSidebar(); setupGoal(); setupPlannedLinks(); });
+  document.addEventListener('DOMContentLoaded', () => { renderGoal(getGoal()); renderRecords(); renderActivityMetrics(); renderRadar(); renderChart(); $('#growth-measure-select').addEventListener('change', renderChart); setupSidebar(); setupGoal(); setupPlannedLinks(); });
 })();

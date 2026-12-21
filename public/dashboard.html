@@ -64,7 +64,7 @@
           <div class="goal-actions"><button class="btn btn-primary btn-small" type="button" data-goal-edit>目標を登録・編集</button><button class="text-button danger-text" type="button" data-goal-delete>目標を削除</button></div>
         </section>
 
-        <section aria-labelledby="activity-title"><div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">YOUR ACTIVITY</p><h2 id="activity-title">活動状況</h2></div><span class="sample-badge">サンプルデータ</span></div><div class="metric-grid">
+        <section aria-labelledby="activity-title"><div class="section-heading-row section-heading-row--spaced"><div><p class="section-kicker">YOUR ACTIVITY</p><h2 id="activity-title">活動状況</h2></div></div><div class="metric-grid">
           <article class="metric-card card"><span class="metric-icon" aria-hidden="true">↗</span><div><span>試合勝率</span><strong id="match-win-rate">60%</strong><small>直近10試合</small></div></article>
           <article class="metric-card card"><span class="metric-icon" aria-hidden="true">◎</span><div><span>勝敗</span><strong id="match-record">6勝4敗</strong><small>勝利数 / 敗戦数</small></div></article>
           <article class="metric-card card"><span class="metric-icon" aria-hidden="true">▣</span><div><span>月間練習回数</span><strong id="practice-count">8回</strong><small>今月の記録</small></div></article>
@@ -72,13 +72,15 @@
           <article class="metric-card card metric-card--wide"><span class="metric-icon" aria-hidden="true">◷</span><div><span>月間練習時間</span><strong id="practice-hours">12時間</strong><small>今月の合計</small></div></article>
         </div></section>
 
-        <section class="card growth-card" aria-labelledby="growth-title"><div class="section-heading-row"><div><p class="section-kicker">YOUR GROWTH</p><h2 id="growth-title">成長の推移</h2></div><span class="chart-caption">サーブ成功率</span></div><div class="chart-layout"><div class="chart-wrap"><svg id="growth-chart" viewBox="0 0 720 260" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">サーブ成功率の推移</title><desc id="chart-description">1か月目から6か月目まで、60%、65%、63%、72%、75%、80%で推移しています。</desc></svg></div><div class="chart-table-wrap"><table class="growth-table"><caption>サーブ成功率（月別）</caption><thead><tr><th scope="col">期間</th><th scope="col">成功率</th></tr></thead><tbody id="growth-table-body"></tbody></table></div></div><p class="sample-note">※表示している成長データはサンプルです。</p></section>
+        <section class="card skill-radar-card" aria-labelledby="skill-radar-title"><div class="section-heading-row"><div><p class="section-kicker">YOUR SKILLS</p><h2 id="skill-radar-title">技術力自己評価</h2></div><span class="chart-caption" id="skill-radar-date">未評価</span></div><div class="radar-layout"><div class="radar-wrap"><svg id="skill-radar-chart" viewBox="0 0 420 350" role="img" aria-labelledby="radar-title radar-description"></svg></div><p class="radar-status" id="skill-radar-status">技術力分析で自己評価を登録すると表示されます。</p></div></section>
+
+        <section class="card growth-card" aria-labelledby="growth-title"><div class="section-heading-row"><div><p class="section-kicker">YOUR GROWTH</p><h2 id="growth-title">成長の推移</h2></div><label class="growth-selector" for="growth-measure-select">項目<select id="growth-measure-select"><option value="FOREHAND">フォアハンド</option><option value="BACKHAND">バックハンド</option><option value="FIRST_SERVE">ファーストサーブ</option><option value="SECOND_SERVE">セカンドサーブ</option><option value="RETURN">リターン</option><option value="VOLLEY">ボレー</option><option value="SMASH">スマッシュ</option></select></label></div><div class="chart-layout"><div class="chart-wrap"><svg id="growth-chart" viewBox="0 0 720 260" role="img" aria-labelledby="chart-title chart-description"></svg></div><div class="chart-table-wrap"><table class="growth-table"><caption id="growth-table-caption">成功率（月別）</caption><thead><tr><th scope="col">測定年月</th><th scope="col">成功率</th></tr></thead><tbody id="growth-table-body"></tbody></table></div></div></section>
 
         <div class="records-grid">
           <section class="card record-card" aria-labelledby="practice-title"><div class="section-heading-row"><div><p class="section-kicker">PRACTICE</p><h2 id="practice-title">直近の練習記録</h2></div><span class="record-count" id="practice-record-count">0件</span></div><div class="record-list" id="practice-list"></div><div class="record-footer"><a class="inline-link" href="practice-records.html">練習記録一覧を見る →</a><a class="btn btn-primary btn-small" href="practice-records.html">練習を記録する</a></div></section>
           <section class="card record-card" aria-labelledby="match-title"><div class="section-heading-row"><div><p class="section-kicker">MATCH</p><h2 id="match-title">直近の試合記録</h2></div><span class="record-count" id="match-record-count">0件</span></div><div class="record-list" id="match-list"></div><div class="record-footer"><a class="inline-link" href="match-records.html">試合記録一覧を見る →</a><a class="btn btn-primary btn-small" href="match-records.html">試合を記録する</a></div></section>
         </div>
-        <p class="data-note"><span aria-hidden="true">ⓘ</span> 現在表示されている記録はサンプルデータです。将来的に練習記録・試合記録・技術力分析のデータと連携します。</p>
+        <p class="data-note"><span aria-hidden="true">ⓘ</span> 成長の推移と技術力自己評価は、技術力分析で登録したデータを表示しています。</p>
       </div>
     </main>
   </div>
