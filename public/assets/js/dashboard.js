@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'courcycle.dashboard.goal.v1';
-  const sampleGoal = { name: '市民大会ベスト8進出', focus: 'セカンドサーブの安定性向上', rate: 60 };
   const EVALUATION_STORAGE_KEY = 'courcycle.skillEvaluations.v1';
   const MEASUREMENT_STORAGE_KEY = 'courcycle.skillMeasurements.v1';
   const EVALUATION_SKILLS = [['forehand', 'フォアハンド'], ['backhand', 'バックハンド'], ['serve', 'サーブ'], ['returnScore', 'リターン'], ['volley', 'ボレー'], ['smash', 'スマッシュ'], ['mental', 'メンタル']];
@@ -38,17 +37,27 @@
   function readMatchRecords() { try { const raw = localStorage.getItem(MATCH_STORAGE_KEY); if (raw === null) return null; const records = JSON.parse(raw); return Array.isArray(records) ? records : []; } catch { return []; } }
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function getGoal() { try { const saved = localStorage.getItem(STORAGE_KEY); return saved ? { ...sampleGoal, ...JSON.parse(saved) } : sampleGoal; } catch { return sampleGoal; } }
-  function renderGoal(goal) {
+  let currentGoalId = null;
+  const goalStore = () => window.CourtCycleGoals;
+  const getGoals = () => goalStore().read();
+  function goalCard(goal, archived = false) {
     const rate = Math.max(0, Math.min(100, Number(goal.rate)));
-    $('#goal-name').textContent = goal.name;
-    $('#goal-focus').textContent = goal.focus;
-    $('#goal-rate').textContent = `${rate}%`;
-    $('#goal-progress-bar').style.width = `${rate}%`;
-    const progress = $('.progress-track'); progress.setAttribute('aria-valuenow', String(rate));
-    $('#goal-progress-note').textContent = rate >= 100 ? '目標達成です。次の一歩を設定しましょう。' : `あと${100 - rate}%で目標達成です。継続して記録しましょう。`;
+    const achieved = rate >= 100 ? '<span class="goal-achieved">達成済み</span>' : '';
+    const archivedDate = archived && goal.archivedAt ? `<small>アーカイブ日：${new Date(goal.archivedAt).toLocaleDateString('ja-JP')}</small>` : '';
+    const actions = archived
+      ? `<button class="icon-button" type="button" data-goal-restore="${goal.id}" aria-label="${escapeHTML(goal.title)}を取り組み中に戻す">↩ 復元</button><button class="icon-button danger" type="button" data-goal-delete="${goal.id}" aria-label="${escapeHTML(goal.title)}を削除する">🗑 削除</button>`
+      : `<button class="icon-button" type="button" data-goal-edit="${goal.id}" aria-label="${escapeHTML(goal.title)}を編集する">✎ 編集</button><button class="icon-button" type="button" data-goal-archive="${goal.id}" aria-label="${escapeHTML(goal.title)}をアーカイブする">▣ アーカイブ</button><button class="icon-button danger" type="button" data-goal-delete="${goal.id}" aria-label="${escapeHTML(goal.title)}を削除する">🗑 削除</button>`;
+    return `<article class="goal-item"><div class="goal-item__body"><div class="goal-item__title"><strong>${escapeHTML(goal.title)}</strong>${achieved}</div><p>${escapeHTML(goal.focus)}</p>${archivedDate}<div class="goal-item__progress"><div class="progress-meta"><span>達成率</span><strong>${rate}%</strong></div><div class="progress-track" role="progressbar" aria-label="${escapeHTML(goal.title)}の達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rate}"><span style="width:${rate}%"></span></div></div></div><div class="goal-item__actions">${actions}</div></article>`;
   }
-  function openGoalDialog() { const goal = getGoal(); $('#goal-input').value = goal.name; $('#focus-input').value = goal.focus; $('#rate-input').value = goal.rate; $('#form-error').hidden = true; $('#goal-dialog').showModal(); $('#goal-input').focus(); }
+  function renderGoalList() {
+    const active = goalStore().active();
+    const archived = goalStore().archived();
+    $('#active-goal-count').textContent = active.length;
+    $('#archived-goal-count').textContent = archived.length;
+    $('#active-goals').innerHTML = active.length ? active.map((goal) => goalCard(goal)).join('') : '<p class="goal-empty">取り組み中の目標はありません。「＋ 目標を追加」から登録してください。</p>';
+    $('#archived-goals').innerHTML = archived.length ? archived.map((goal) => goalCard(goal, true)).join('') : '<p class="goal-empty">アーカイブされた目標はありません。</p>';
+  }
+  function openGoalDialog(goal = null) { currentGoalId = goal?.id || null; $('#goal-id').value = currentGoalId || ''; $('#goal-input').value = goal?.title || goal?.name || ''; $('#focus-input').value = goal?.focus || ''; $('#start-input').value = goal?.startDate || new Date().toISOString().slice(0, 10); $('#due-input').value = goal?.dueDate || ''; $('#rate-input').value = goal?.rate ?? goal?.progress ?? 0; $('#note-input').value = goal?.note || ''; $('#form-error').hidden = true; $('#goal-dialog').showModal(); $('#goal-input').focus(); }
   function closeGoalDialog() { $('#goal-dialog').close(); }
   function renderRecords() {
     const stored = readPracticeRecords().sort((a,b) => b.practiceDate.localeCompare(a.practiceDate));
@@ -105,7 +114,34 @@
     svg.innerHTML = markup;
   }
   function setupSidebar() { const toggle = $('.dashboard-menu-toggle'); const sidebar = $('#dashboard-sidebar'); const overlay = $('[data-sidebar-overlay]'); const close = () => { sidebar.classList.remove('is-open'); overlay.hidden = true; toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'サイドメニューを開く'); }; toggle.addEventListener('click', () => { const open = !sidebar.classList.contains('is-open'); sidebar.classList.toggle('is-open', open); overlay.hidden = !open; toggle.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'サイドメニューを閉じる' : 'サイドメニューを開く'); }); $('[data-sidebar-close]').addEventListener('click', close); overlay.addEventListener('click', close); document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); }); window.matchMedia('(min-width: 768px)').addEventListener('change', close); }
-  function setupGoal() { document.querySelectorAll('[data-goal-edit]').forEach((button) => button.addEventListener('click', openGoalDialog)); document.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', closeGoalDialog)); $('#goal-form').addEventListener('submit', (event) => { event.preventDefault(); const name = $('#goal-input').value.trim(); const focus = $('#focus-input').value.trim(); const rate = Number($('#rate-input').value); const error = $('#form-error'); if (!name || !focus || !Number.isInteger(rate) || rate < 0 || rate > 100) { error.textContent = '目標と重点課題を入力し、達成率は0〜100の整数で入力してください。'; error.hidden = false; return; } const goal = { name, focus, rate }; localStorage.setItem(STORAGE_KEY, JSON.stringify(goal)); renderGoal(goal); closeGoalDialog(); showToast('目標を保存しました。'); }); $('[data-goal-delete]').addEventListener('click', () => { if (!confirm('登録した目標を削除しますか？')) return; localStorage.removeItem(STORAGE_KEY); renderGoal(sampleGoal); showToast('目標を削除しました。サンプルデータに戻しました。'); }); }
+  function setupGoal() {
+    $('#goal-add').addEventListener('click', () => openGoalDialog());
+    document.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', closeGoalDialog));
+    document.querySelectorAll('[data-goal-tab]').forEach((button) => button.addEventListener('click', () => {
+      const tab = button.dataset.goalTab;
+      document.querySelectorAll('[data-goal-tab]').forEach((item) => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-selected', String(active)); });
+      document.querySelectorAll('[data-goal-panel]').forEach((panel) => { panel.hidden = panel.dataset.goalPanel !== tab; });
+    }));
+    document.addEventListener('click', (event) => {
+      const edit = event.target.closest('[data-goal-edit]');
+      const archive = event.target.closest('[data-goal-archive]');
+      const restore = event.target.closest('[data-goal-restore]');
+      const remove = event.target.closest('[data-goal-delete]');
+      if (edit) openGoalDialog(getGoals().find((goal) => goal.id === edit.dataset.goalEdit));
+      if (archive && confirm('この目標をアーカイブしますか？アーカイブした目標は後から復元できます。')) { goalStore().archive(archive.dataset.goalArchive); renderGoalList(); showToast('目標をアーカイブしました。'); }
+      if (restore && confirm('この目標を取り組み中の一覧に戻しますか？')) { goalStore().restore(restore.dataset.goalRestore); renderGoalList(); showToast('目標を復元しました。'); }
+      if (remove && confirm('この目標を削除しますか？削除した目標は復元できません。')) { goalStore().remove(remove.dataset.goalDelete); renderGoalList(); showToast('目標を削除しました。'); }
+    });
+    $('#goal-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = $('#goal-input').value.trim(), focus = $('#focus-input').value.trim(), startDate = $('#start-input').value, dueDate = $('#due-input').value, rate = Number($('#rate-input').value), note = $('#note-input').value.trim();
+      const error = $('#form-error');
+      if (!title || title.length > 100 || !focus || focus.length > 200 || !startDate || (dueDate && dueDate < startDate) || !Number.isInteger(rate) || rate < 0 || rate > 100 || note.length > 500) { error.textContent = '目標名・重点課題・設定日を入力し、期限は設定日以降、達成率は0〜100の整数で入力してください。'; error.hidden = false; return; }
+      const old = getGoals().find((goal) => goal.id === currentGoalId);
+      goalStore().save({ ...old, id: currentGoalId || goalStore().createId(), title, name: title, focus, startDate, dueDate, rate, progress: rate, note, status: old?.status || goalStore().ACTIVE, archivedAt: old?.archivedAt || null });
+      closeGoalDialog(); renderGoalList(); showToast('目標を保存しました。');
+    });
+  }
   function setupPlannedLinks() { document.querySelectorAll('[data-planned]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); showToast('この画面は実装予定です。'); })); }
-  document.addEventListener('DOMContentLoaded', () => { renderGoal(getGoal()); renderRecords(); renderActivityMetrics(); renderRadar(); renderChart(); $('#growth-measure-select').addEventListener('change', renderChart); setupSidebar(); setupGoal(); setupPlannedLinks(); });
+  document.addEventListener('DOMContentLoaded', () => { renderGoalList(); renderRecords(); renderActivityMetrics(); renderRadar(); renderChart(); $('#growth-measure-select').addEventListener('change', renderChart); setupSidebar(); setupGoal(); setupPlannedLinks(); });
 })();

@@ -17,8 +17,8 @@
     const evaluations=array(KEYS.eval), measurements=array(KEYS.measure), practices=array(KEYS.practice).filter(x=>x&&x.practiceDate).sort((a,b)=>String(b.practiceDate).localeCompare(String(a.practiceDate))).slice(0,5);
     const records=array(KEYS.match).filter(x=>x&&x.matchDate).sort((a,b)=>String(b.matchDate).localeCompare(String(a.matchDate))).slice(0,5);
     const matches=records.flatMap(r=>(Array.isArray(r.matches)&&r.matches.length?r.matches:[r]).map(m=>({...m,matchDate:r.matchDate,matchType:r.matchType||r.type||'',matchFormat:r.matchFormat||''})));
-    const goal=read(KEYS.goal,null);
-    return {evaluation:latest(evaluations,'evaluationDate'),measurements,practices,matchRecords:records,matches,goal:goal&&typeof goal==='object'?goal:null};
+    const goal=window.CourtCycleGoals ? window.CourtCycleGoals.active() : [];
+    return {evaluation:latest(evaluations,'evaluationDate'),measurements,practices,matchRecords:records,matches,goal};
   }
   function percent(m){const a=Number(m.attemptCount),s=Number(m.successCount);return a>0?`${(s/a*100).toFixed(1)}%`:'未集計'}
   function dataItems(){const d=currentData;return [
@@ -27,7 +27,7 @@
     {key:'practices',label:'最近の練習記録（直近5件）',value:d.practices.length?d.practices.map(x=>`${dateLabel(x.practiceDate)} ${text(x.skillType||'練習')} ${Number(x.durationMinutes)||0}分${x.achievementLevel?` / 達成度${x.achievementLevel}/5`:''}`).join('、'):'未登録'},
     {key:'matches',label:'最近の試合記録（直近5大会・複数試合対応）',value:d.matches.length?d.matches.map(x=>`${dateLabel(x.matchDate)} ${x.matchType||'試合'} ${x.matchFormat||''} ${x.result==='win'?'勝利':x.result==='loss'?'敗戦':'その他'} ${text(x.score)}`).join('、'):'未登録'},
     {key:'growth',label:'成長記録の集計結果',value:buildGrowth(d)},
-    {key:'goal',label:'現在の目標と進捗状況',value:d.goal?(d.goal.title||d.goal.name?`${text(d.goal.title||d.goal.name)} / 重点: ${text(d.goal.focus)} / 進捗: ${Number(d.goal.progress??d.goal.rate)||0}%`:'未登録'):'未登録'}
+    {key:'goal',label:'取り組み中の目標と進捗状況',value:d.goal.length?d.goal.map((goal)=>`${text(goal.title||goal.name)} / 重点: ${text(goal.focus)} / 進捗: ${Number(goal.progress??goal.rate)||0}%`).join('\n'):'未登録'}
   ];}
   function buildGrowth(d){const ps=d.practices.length,ms=d.matches,w=ms.filter(x=>x.result==='win').length,l=ms.filter(x=>x.result==='loss').length;const e=d.evaluation;const avg=e?Object.keys(evalSkills).reduce((s,k)=>s+Number(e[k]||0),0)/7:null;return ps||ms.length||e?`直近参照分：練習${ps}件、試合${ms.length}試合、勝敗集計${w}勝${l}敗${w+l?'（勝率'+(w/(w+l)*100).toFixed(1)+'%）':''}${avg?`、最新自己評価平均${avg.toFixed(1)}/5`:''}`:'未登録'}
   function renderTemplates(){const box=$('#template-list');box.innerHTML='';templates.forEach(([category,label],i)=>{const b=document.createElement('button');b.type='button';b.className='template-button';b.dataset.index=i;b.textContent=`${i+1}. ${label}`;b.addEventListener('click',()=>applyTemplate(i));box.appendChild(b);});}
