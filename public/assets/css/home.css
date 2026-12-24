@@ -94,3 +94,54 @@
   .chart-area { margin-left:6px; }
   .chart-labels { font-size:8px; }
 }
+
+/* トップページの表示アニメーション。JS有効時だけ初期状態を適用する。 */
+.motion-enabled .hero-copy,
+.motion-enabled .hero-tennis,
+.motion-enabled .hero-dashboard,
+.motion-enabled .section-heading,
+.motion-enabled .feature-card,
+.motion-enabled .chart-card,
+.motion-enabled .cta .btn {
+  opacity:0;
+  will-change:opacity,transform;
+}
+.motion-enabled .hero-copy { transform:translate3d(-32px,0,0); }
+.motion-enabled .hero-tennis { transform:translate3d(32px,0,0); }
+.motion-enabled .hero-dashboard,
+.motion-enabled .section-heading,
+.motion-enabled .feature-card,
+.motion-enabled .chart-card { transform:translate3d(0,28px,0); }
+.motion-enabled .cta .btn { transform:translate3d(0,8px,0); }
+.motion-enabled .hero-copy.is-visible,
+.motion-enabled .hero-tennis.is-visible,
+.motion-enabled .hero-dashboard.is-visible,
+.motion-enabled .section-heading.is-visible,
+.motion-enabled .feature-card.is-visible,
+.motion-enabled .chart-card.is-visible,
+.motion-enabled .cta .btn.is-visible {
+  opacity:1;
+  transform:none;
+  transition:opacity .7s ease,transform .7s ease;
+  transition-delay:var(--animate-delay,0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-enabled .hero-copy,
+  .motion-enabled .hero-tennis,
+  .motion-enabled .hero-dashboard,
+  .motion-enabled .section-heading,
+  .motion-enabled .feature-card,
+  .motion-enabled .chart-card,
+  .motion-enabled .cta .btn,
+  .motion-enabled .hero-copy.is-visible,
+  .motion-enabled .hero-tennis.is-visible,
+  .motion-enabled .hero-dashboard.is-visible,
+  .motion-enabled .section-heading.is-visible,
+  .motion-enabled .feature-card.is-visible,
+  .motion-enabled .chart-card.is-visible,
+  .motion-enabled .cta .btn.is-visible {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
